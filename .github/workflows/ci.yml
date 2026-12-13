@@ -1,4 +1,4 @@
-name: Zunftlink CI
+name: Zhiyilink CI
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
       - name: E2E scan, check, drift detection, guide, and clear
         shell: bash
         run: |
-          BIN="./target/release/zunftlink"
+          BIN="./target/release/zhiyilink"
           TMP=$(mktemp -d)
           printf '# Core\nMust call `foo` in `src/lib.rs`.\n\n# Extra\nMust finish within 5 ms.\n' > "$TMP/README.md"
           mkdir -p "$TMP/src"
@@ -46,13 +46,13 @@ jobs:
           test "$CODE" -eq 1
           "$BIN" clear "$TMP"
           rm -rf "$TMP"
-      - name: Check spec / README drift with Zunftlink
-        uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+      - name: Check spec / README drift with Zhiyilink
+        uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
         with:
           path: .
           command: check
-      - name: Check env vars with Zunenv
-        uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
+      - name: Check env vars with Zhiyienv
+        uses: Kai-Li-Solo-Dev/Zhiyienv@v0.3.1
         with:
           path: .
           mode: cli
@@ -71,7 +71,7 @@ jobs:
       - name: E2E scan, check, drift detection, guide, and clear
         shell: bash
         run: |
-          BIN="./target/release/zunftlink.exe"
+          BIN="./target/release/zhiyilink.exe"
           TMP=$(mktemp -d)
           printf '# Core\nMust call `foo` in `src/lib.rs`.\n\n# Extra\nMust finish within 5 ms.\n' > "$TMP/README.md"
           mkdir -p "$TMP/src"

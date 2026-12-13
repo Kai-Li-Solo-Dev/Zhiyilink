@@ -1,6 +1,6 @@
 # design.md — cli_rust
 
-Thin CLI and `.zunftlink.json` Store shell. All verdicts route exclusively
+Thin CLI and `.zhiyilink.json` Store shell. All verdicts route exclusively
 through `core_verdict::core_check` (called inside `cmd_check`). All output JSON
 goes through `serde_json::to_string_pretty` (serde_json's default map = sorted
 keys → byte-deterministic). All upstream peer functions are referenced by
@@ -31,13 +31,13 @@ their published names; DO NOT re-implement them.
 - 拿到：`args: &[String]`
 - 交出：`Result<CliArgs, String>`
 - 要做的事：
-  - 保持極簡（paths <= 9, lines <= 30）：`const USAGE: &str = "usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]";`
+  - 保持極簡（paths <= 9, lines <= 30）：`const USAGE: &str = "usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]";`
   - `let Some(cmd) = args.first().filter(|c| ["scan", "check", "guide", "clear"].contains(&c.as_str())) else { return Err(USAGE.into()); };`
   - `let (mut out, mut seen, mut it) = (CliArgs { command: cmd.clone(), repo: ".".into(), as_json: false, include_all: false, top_k: 5, max_items: 20 }, false, args[1..].iter());`
   - `let num = |it: &mut std::slice::Iter<String>, e: &str| it.next().and_then(|s| s.parse().ok()).ok_or_else(|| e.to_string());`
   - `while let Some(a) = it.next()` 內用 5 分支 `match a.as_str()`：`"--json"` → `out.as_json = true`、`"--all"` → `out.include_all = true`、`"--top-k"` → `out.top_k = num(&mut it, "invalid_top_k")?`、`"--max-items"` → `out.max_items = num(&mut it, "invalid_max_items")?`、`s` → `if s.starts_with("--") { return Err(format!("unknown flag: {}", s)); } else if seen { return Err(USAGE.into()); } else { out.repo = s.into(); seen = true; }`；最後 `Ok(out)`。
 - 例子：
-  - `[]` → `Err("usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]")`。
+  - `[]` → `Err("usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]")`。
   - `["check"]` → `Ok(CliArgs { command: "check".into(), repo: ".".into(), as_json: false, include_all: false, top_k: 5, max_items: 20 })`。
   - `["scan", "/tmp/repo", "--json", "--all", "--top-k", "3", "--max-items", "7"]` → `Ok(CliArgs { command: "scan".into(), repo: "/tmp/repo".into(), as_json: true, include_all: true, top_k: 3, max_items: 7 })`。
   - `["guide", "--top-k", "abc"]` → `Err("invalid_top_k".to_string())`。
@@ -109,10 +109,10 @@ their published names; DO NOT re-implement them.
 - 拿到：`repo: &str`, `json_text: &str`
 - 交出：`Result<String, String>`
 - 要做的事：
-  - `let path = std::path::Path::new(repo).join(".zunftlink.json");`.
+  - `let path = std::path::Path::new(repo).join(".zhiyilink.json");`.
   - `std::fs::write(&path, json_text.as_bytes()).map_err(|e| format!("io_error: {}", e))?`.
   - return `Ok(path.to_string_lossy().to_string())`.
-- 例子：`save_snapshot("." , "{}")` writes `./.zunftlink.json` and returns `Ok("./.zunftlink.json".to_string())`；`save_snapshot("/tmp/repo", "{}")` returns `Ok("/tmp/repo/.zunftlink.json".to_string())`；unwritable path → `Err("io_error: ...")`(any leading text `"io_error: "`).
+- 例子：`save_snapshot("." , "{}")` writes `./.zhiyilink.json` and returns `Ok("./.zhiyilink.json".to_string())`；`save_snapshot("/tmp/repo", "{}")` returns `Ok("/tmp/repo/.zhiyilink.json".to_string())`；unwritable path → `Err("io_error: ...")`(any leading text `"io_error: "`).
 
 ---
 
@@ -121,7 +121,7 @@ their published names; DO NOT re-implement them.
 - 拿到：`repo: &str`
 - 交出：`Result<Snapshot, String>`
 - 要做的事：
-  - `let path = std::path::Path::new(repo).join(".zunftlink.json");`.
+  - `let path = std::path::Path::new(repo).join(".zhiyilink.json");`.
   - if `!path.exists()` → `return Err("no_baseline".to_string())`.
   - `let raw = std::fs::read_to_string(&path).map_err(|e| format!("io_error: {}", e))?;`.
   - return `snapshot_from_json(&raw)`.
@@ -159,7 +159,7 @@ their published names; DO NOT re-implement them.
   - `let coverage = Coverage { total_walked_files: ledger.total_walked_files, scanned_files: scanned, ignored_other_files: ledger.ignored_other_files, excluded_files: excluded, unreadable_files: unreadable.clone() };`
   - `let snapshot = Snapshot { rule_provenance: ledger.rule_provenance, links: out.links, present_targets: out.present_targets, unreadable_targets: unreadable, coverage };`
   - `Ok(ScanBundle { snapshot, spec_parts, code_parts, spec_texts, uncovered_targets: out.uncovered_targets, excluded_refs: out.excluded_refs, placeholder_refs: out.placeholder_refs })`
-- 例子：`collect_repo_snapshot("/nonexistent/zunftlink_repo_xyz")` → `Err(...)`。
+- 例子：`collect_repo_snapshot("/nonexistent/zhiyilink_repo_xyz")` → `Err(...)`。
 
 ### format_check_text
 
@@ -189,7 +189,7 @@ their published names; DO NOT re-implement them.
   - `let b = match collect_repo_snapshot(repo) { Ok(v) => v, Err(e) => return CliResult { exit_code: 2, output: format!("error: {}", e) } };`
   - `let raw = snapshot_to_json(&b.snapshot, &b.uncovered_targets, &b.excluded_refs, &b.placeholder_refs);`
   - `match save_snapshot(repo, &raw)`：`Ok(p)` → `CliResult { exit_code: 0, output: format!("scan written: {}", p) }`，`Err(e)` → `CliResult { exit_code: 2, output: format!("error: {}", e) }`。
-- 例子：`cmd_scan("/nonexistent/zunftlink_repo_xyz")` → `exit_code: 2`。
+- 例子：`cmd_scan("/nonexistent/zhiyilink_repo_xyz")` → `exit_code: 2`。
 
 ### cmd_check
 
@@ -203,7 +203,7 @@ their published names; DO NOT re-implement them.
     - `Err(CoreError::OwnOutputLeaked(p))` → `CliResult { exit_code: 2, output: format!("error: own_output_leaked: {}", p.join(", ")) }`
     - `Err(CoreError::RuleProvenanceMismatch)` → `CliResult { exit_code: 2, output: "error: rule_provenance_mismatch".to_string() }`
     - `Err(CoreError::CoverageMismatch)` → `CliResult { exit_code: 2, output: "error: coverage_mismatch".to_string() }`
-- 例子：`cmd_check("/nonexistent/zunftlink_repo_xyz", false)` → `CliResult { exit_code: 2, output: "error: no_baseline" }`。
+- 例子：`cmd_check("/nonexistent/zhiyilink_repo_xyz", false)` → `CliResult { exit_code: 2, output: "error: no_baseline" }`。
 
 ### cmd_guide
 
@@ -214,17 +214,17 @@ their published names; DO NOT re-implement them.
   - `let items = build_guide_items(&b.spec_parts, &b.snapshot.links, &b.code_parts, &b.spec_texts, include_all, top_k);`
   - `let name = Path::new(repo).file_name().and_then(|s| s.to_str()).unwrap_or(repo);`
   - 回傳 `CliResult { exit_code: 0, output: render_fix_guide(name, &items, max_items) }`。
-- 例子：`cmd_guide("/nonexistent/zunftlink_repo_xyz", false, 5, 20)` → `exit_code: 2`。
+- 例子：`cmd_guide("/nonexistent/zhiyilink_repo_xyz", false, 5, 20)` → `exit_code: 2`。
 
 ### cmd_clear
 
 - 拿到：`repo: &str`
 - 交出：`CliResult`
 - 要做的事：
-  - `let p = Path::new(repo).join(".zunftlink.json");`
+  - `let p = Path::new(repo).join(".zhiyilink.json");`
   - 若 `!p.exists()` 回傳 `CliResult { exit_code: 0, output: "no baseline to clear".to_string() }`。
   - `match std::fs::remove_file(&p)`：`Ok(())` → `CliResult { exit_code: 0, output: format!("cleared: {}", p.display()) }`，`Err(e)` → `CliResult { exit_code: 2, output: format!("error: {}", e) }`。
-- 例子：`cmd_clear("/nonexistent/zunftlink_repo_xyz")` → `CliResult { exit_code: 0, output: "no baseline to clear" }`。
+- 例子：`cmd_clear("/nonexistent/zhiyilink_repo_xyz")` → `CliResult { exit_code: 0, output: "no baseline to clear" }`。
 
 ### run_cli
 
@@ -232,7 +232,7 @@ their published names; DO NOT re-implement them.
 - 交出：`CliResult`
 - 要做的事：
   - `let parsed = match parse_cli_args(args) { Ok(v) => v, Err(e) => return CliResult { exit_code: 2, output: e } };`
-  - `match parsed.command.as_str()`：`"scan"` → `cmd_scan(&parsed.repo)`，`"check"` → `cmd_check(&parsed.repo, parsed.as_json)`，`"guide"` → `cmd_guide(&parsed.repo, parsed.include_all, parsed.top_k, parsed.max_items)`，`"clear"` → `cmd_clear(&parsed.repo)`，`_` → `CliResult { exit_code: 2, output: "usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]".to_string() }`。
+  - `match parsed.command.as_str()`：`"scan"` → `cmd_scan(&parsed.repo)`，`"check"` → `cmd_check(&parsed.repo, parsed.as_json)`，`"guide"` → `cmd_guide(&parsed.repo, parsed.include_all, parsed.top_k, parsed.max_items)`，`"clear"` → `cmd_clear(&parsed.repo)`，`_` → `CliResult { exit_code: 2, output: "usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]".to_string() }`。
 - 例子：`run_cli(&["bad".to_string()])` → `exit_code: 2`。
 
 ## Requirement Coverage

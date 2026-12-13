@@ -1,11 +1,11 @@
 __pycache__/
 *.pyc
 *.egg-info/
-.zunftlink.json
+.zhiyilink.json
 dist/
 build/
 
-# Zunft build/audit runtime artifacts (keep spec.md, design.md, import.txt, mode.txt, cases_*.json)
+# Zhiyi build/audit runtime artifacts (keep spec.md, design.md, import.txt, mode.txt, cases_*.json)
 units/*/送出的/
 units/*/external/
 units/*/場.jsonl

@@ -1,34 +1,37 @@
-# Zunftlink
+# Zhiyilink
+
+> Zhiyi（執藝）— 出自《左傳·襄公十四年》：「工執藝事以諫」
+> "Craftspeople hold fast to their craft to keep things in check."
 
 [English](README.md) | 繁體中文
 
 **規格的型別檢查器（Type-checker for Specs）** — 單一靜態 Rust 執行檔、零 LLM、完全決定性的規格 ↔ 程式碼偏移檢查工具。
 
-毫秒級掃描 Markdown / TOML 規格與 Python / Rust / TOML 程式碼，建立以邏輯識別（logical FQN）為鍵的連結地圖（`.zunftlink.json`），並給出保守驗證（fail-closed）的判定結果——不用重寫既有文件，也不必在檢查迴圈裡呼叫模型。
+毫秒級掃描 Markdown / TOML 規格與 Python / Rust / TOML 程式碼，建立以邏輯識別（logical FQN）為鍵的連結地圖（`.zhiyilink.json`），並給出保守驗證（fail-closed）的判定結果——不用重寫既有文件，也不必在檢查迴圈裡呼叫模型。
 
 ## 安裝
 
-**預編譯靜態執行檔**（免 Python、免 Rust，最適合 CI 與 AI Sandbox；完整平台見 [Releases](https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases)）：
+**預編譯靜態執行檔**（免 Python、免 Rust，最適合 CI 與 AI Sandbox；完整平台見 [Releases](https://github.com/Kai-Li-Solo-Dev/Zhiyilink/releases)）：
 
 ```bash
-curl -sLO https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/latest/download/zunftlink-linux-x86_64-musl.tar.gz
-tar -xzf zunftlink-linux-x86_64-musl.tar.gz && ./zunftlink --help
+curl -sLO https://github.com/Kai-Li-Solo-Dev/Zhiyilink/releases/latest/download/zhiyilink-linux-x86_64-musl.tar.gz
+tar -xzf zhiyilink-linux-x86_64-musl.tar.gz && ./zhiyilink --help
 ```
 
 **PyPI**（Linux / macOS / Windows 預編譯 wheel）或 **Cargo**：
 
 ```bash
-pip install zunftlink
+pip install zhiyilink
 # 或從原始碼編譯：cargo build --release
 ```
 
 ## 快速開始
 
 ```bash
-zunftlink scan .              # 1. 建立基準連結地圖（.zunftlink.json）
-zunftlink check . --json      # 2. 檢查偏移（結束碼：0 全過、1 有異常、2 錯誤）
-zunftlink guide .             # 3. 列出高價值未連結規則
-zunftlink clear .             # 4. 清除基準檔
+zhiyilink scan .              # 1. 建立基準連結地圖（.zhiyilink.json）
+zhiyilink check . --json      # 2. 檢查偏移（結束碼：0 全過、1 有異常、2 錯誤）
+zhiyilink guide .             # 3. 列出高價值未連結規則
+zhiyilink clear .             # 4. 清除基準檔
 ```
 
 > 結束碼 `0` 代表既有已連結的規格都已證明一致；尚未建立連結的規格請查看 `counts.unlinked_specs` 與 `counts.added`。
@@ -38,7 +41,7 @@ zunftlink clear .             # 4. 清除基準檔
 <!-- @link: Cargo.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+- uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
   with:
     path: .
     command: check
@@ -56,7 +59,7 @@ zunftlink clear .             # 4. 清除基準檔
 
 ## 設定檔與 Markdown 指令
 
-可選設定檔 `zunftlink.toml`（預設已排除 `.git`、`node_modules`、`target`、`dist`、`build`、`__pycache__`、`.venv`、`LICENSE*`、`CHANGELOG*` 與 `.zunftlink.json`）：
+可選設定檔 `zhiyilink.toml`（預設已排除 `.git`、`node_modules`、`target`、`dist`、`build`、`__pycache__`、`.venv`、`LICENSE*`、`CHANGELOG*` 與 `.zhiyilink.json`）：
 
 ```toml
 [scope]
@@ -79,7 +82,7 @@ Markdown 明確指令：
 
 | 專案 | 完整掃描 | Proven Clean | Undecided | Guide 項目 |
 |---|---:|---:|---:|---:|
-| `zunftlink` | **15 ms** | 18 | 21 | 46 |
+| `zhiyilink` | **15 ms** | 18 | 21 | 46 |
 | `pallets/flask` | **15 ms** | 0 | 0 | 2 |
 | `encode/httpx` | **26 ms** *(比 v0.1 快 15.4 倍)* | 60 | 3 | 32 |
 | `BurntSushi/ripgrep` | **57 ms** *(比 v0.1 快 14.4 倍)* | 27 | 7 | 20 |
@@ -89,6 +92,6 @@ Markdown 明確指令：
 
 ## 架構與授權
 
-7 個純 Rust 單元（每單元 ≤ 20 函式、0 複雜度例外），全程透過 [Zunft](https://github.com/Kai-Li-Solo-Dev/Zunft) 工程流程建置驗證——詳見 [structure_map.md](structure_map.md)。
+7 個純 Rust 單元（每單元 ≤ 20 函式、0 複雜度例外），全程透過 [Zhiyi](https://github.com/Kai-Li-Solo-Dev/Zhiyi) 工程流程建置驗證——詳見 [structure_map.md](structure_map.md)。
 
 採用 **Apache-2.0** 授權。

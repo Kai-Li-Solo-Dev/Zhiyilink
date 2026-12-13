@@ -1,9 +1,14 @@
 [package]
-name = "zunftlink"
+name = "zhiyilink"
 version = "0.2.2"
 edition = "2021"
 description = "Type-checker for Specs — deterministic, zero-LLM Spec <-> Code drift checker"
 license = "Apache-2.0"
+readme = "README.md"
+homepage = "https://github.com/Kai-Li-Solo-Dev/Zhiyilink"
+repository = "https://github.com/Kai-Li-Solo-Dev/Zhiyilink"
+keywords = ["spec", "documentation", "drift", "static-analysis", "cli"]
+categories = ["command-line-utilities", "development-tools"]
 
 [dependencies]
 ignore = "0.4"

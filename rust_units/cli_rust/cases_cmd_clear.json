@@ -4,13 +4,13 @@
   {
    "名字": "clear_nonexistent_repo_returns_no_baseline",
    "reqs": [5],
-   "參數": ["\"/nonexistent/zunftlink_repo_xyz\""],
+   "參數": ["\"/nonexistent/zhiyilink_repo_xyz\""],
    "預期": "CliResult { exit_code: 0, output: \"no baseline to clear\".to_string() }"
   },
   {
    "名字": "clear_missing_file_returns_no_baseline",
    "reqs": [5],
-   "參數": ["\"/nonexistent/zunftlink_repo_abc\""],
+   "參數": ["\"/nonexistent/zhiyilink_repo_abc\""],
    "預期": "CliResult { exit_code: 0, output: \"no baseline to clear\".to_string() }"
   }
  ]

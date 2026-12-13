@@ -18,9 +18,9 @@
   {
    "名字": "multiple_files_with_excluded_and_ignored",
    "參數": [
-    "&ScopeLedger { scanned_files: vec![\"SRC/App.rs\".to_string()], excluded_files: vec![FileEntry { uri: \"a/b.rs\".to_string(), reason: String::new() }], ignored_other_files: vec![\"zunftlink.toml\".to_string()], excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+    "&ScopeLedger { scanned_files: vec![\"SRC/App.rs\".to_string()], excluded_files: vec![FileEntry { uri: \"a/b.rs\".to_string(), reason: String::new() }], ignored_other_files: vec![\"zhiyilink.toml\".to_string()], excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
    ],
-   "預期": "PathIndex { scanned_set: HashSet::from([\"SRC/App.rs\".to_string()]), excluded_files_set: HashSet::from([\"a/b.rs\".to_string(), \"a\".to_string(), \"zunftlink.toml\".to_string(), \"SRC\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], lower_map: HashMap::from([(\"src/app.rs\".to_string(), \"SRC/App.rs\".to_string())]), basename_map: HashMap::from([(\"App.rs\".to_string(), vec![\"SRC/App.rs\".to_string()])]), scanned_sorted: vec![\"SRC/App.rs\".to_string()] }"
+   "預期": "PathIndex { scanned_set: HashSet::from([\"SRC/App.rs\".to_string()]), excluded_files_set: HashSet::from([\"a/b.rs\".to_string(), \"a\".to_string(), \"zhiyilink.toml\".to_string(), \"SRC\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], lower_map: HashMap::from([(\"src/app.rs\".to_string(), \"SRC/App.rs\".to_string())]), basename_map: HashMap::from([(\"App.rs\".to_string(), vec![\"SRC/App.rs\".to_string()])]), scanned_sorted: vec![\"SRC/App.rs\".to_string()] }"
   },
   {
    "名字": "nested_scanned_file",

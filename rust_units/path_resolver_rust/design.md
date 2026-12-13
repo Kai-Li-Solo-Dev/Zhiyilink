@@ -57,7 +57,7 @@
 - 例子：
   - 空 ledger（各欄位皆空）→ PathIndex::default()
   - ledger.scanned_files = ["src/lib.rs"], excluded_files = [], ignored_other_files = [], excluded_dirs = [] → scanned_set={"src/lib.rs"}, scanned_sorted=["src/lib.rs"], basename_map={"lib.rs": ["src/lib.rs"]}, lower_map={"src/lib.rs": "src/lib.rs"}, excluded_files_set={"src"}（祖先目錄前綴）, excluded_dirs=[]
-  - ledger.scanned_files = ["SRC/App.rs"], excluded_files = [FileEntry{uri:"a/b.rs", reason:""}], ignored_other_files = ["zunftlink.toml"], excluded_dirs = ["vendor"] → scanned_set={"SRC/App.rs"}, excluded_files_set={"a/b.rs", "a", "zunftlink.toml", "SRC"}（含祖先目錄 "a" 與 "SRC"）, excluded_dirs=["vendor"], lower_map={"src/app.rs": "SRC/App.rs"}, basename_map={"App.rs": ["SRC/App.rs"]}
+  - ledger.scanned_files = ["SRC/App.rs"], excluded_files = [FileEntry{uri:"a/b.rs", reason:""}], ignored_other_files = ["zhiyilink.toml"], excluded_dirs = ["vendor"] → scanned_set={"SRC/App.rs"}, excluded_files_set={"a/b.rs", "a", "zhiyilink.toml", "SRC"}（含祖先目錄 "a" 與 "SRC"）, excluded_dirs=["vendor"], lower_map={"src/app.rs": "SRC/App.rs"}, basename_map={"App.rs": ["SRC/App.rs"]}
   - ledger.scanned_files = ["src/util/helpers.rs"], excluded_files = [], ignored_other_files = [], excluded_dirs = [] → excluded_files_set={"src/util", "src"}（兩層祖先目錄前綴，皆在 excluded_files_set 而非 excluded_dirs）
 
 ### is_excluded_path

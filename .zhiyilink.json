@@ -1,7 +1,7 @@
 {
   "coverage": {
     "excluded_files": [
-      ".zunftlink.json",
+      ".zhiyilink.json",
       "LICENSE",
       "structure_map.md"
     ],
@@ -147,8 +147,8 @@
       "rust_units/scope_rust/spec.md",
       "rust_units/scope_rust/模式.txt",
       "rust_units/scope_rust/設計.md",
-      "zunenv.toml",
-      "zunftlink.toml"
+      "zhiyienv.toml",
+      "zhiyilink.toml"
     ],
     "scanned_files": [
       ".github/scripts/check_md_links.py",
@@ -178,14 +178,14 @@
   },
   "excluded_refs": [
     "structure_map.md",
-    "zunftlink.toml"
+    "zhiyilink.toml"
   ],
   "links": [
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
       "spec_hash": "1b58096e0a43",
-      "spec_id": "README.md::Zunftlink",
+      "spec_id": "README.md::Zhiyilink",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
@@ -202,7 +202,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
       "spec_hash": "cf448b3a8294",
-      "spec_id": "README.md::Zunftlink > Why Zunftlink?",
+      "spec_id": "README.md::Zhiyilink > Why Zhiyilink?",
       "spec_uri": "README.md",
       "status": "non_binding",
       "targets": [],
@@ -212,7 +212,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "8a38e81bc64e",
-      "spec_id": "README.md::Zunftlink > Installation",
+      "spec_id": "README.md::Zhiyilink > Installation",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -222,7 +222,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "8e77276f87f7",
-      "spec_id": "README.md::Zunftlink > Quick Start",
+      "spec_id": "README.md::Zhiyilink > Quick Start",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -232,7 +232,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
       "spec_hash": "1ea43d7bd02b",
-      "spec_id": "README.md::Zunftlink > GitHub Actions",
+      "spec_id": "README.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
@@ -249,7 +249,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
       "spec_hash": "e62cc50a9e57",
-      "spec_id": "README.md::Zunftlink > Explicit Directives in Markdown Specs",
+      "spec_id": "README.md::Zhiyilink > Explicit Directives in Markdown Specs",
       "spec_uri": "README.md",
       "status": "non_binding",
       "targets": [],
@@ -259,7 +259,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "11173f008646",
-      "spec_id": "README.md::Zunftlink > Optional Configuration (`zunftlink.toml`)",
+      "spec_id": "README.md::Zhiyilink > Optional Configuration (`zhiyilink.toml`)",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -269,7 +269,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.colocated",
       "spec_hash": "2d5c313483ae",
-      "spec_id": "README.md::Zunftlink > Architecture (v0.2 Rust Core + Swappable Adapters)",
+      "spec_id": "README.md::Zhiyilink > Architecture (v0.2 Rust Core + Swappable Adapters)",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
@@ -338,7 +338,7 @@
       ],
       "rule_id": null,
       "spec_hash": "da91ad5caae1",
-      "spec_id": "README.md::Zunftlink > Real-World Benchmarks (v0.2 Release Binary)",
+      "spec_id": "README.md::Zhiyilink > Real-World Benchmarks (v0.2 Release Binary)",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -348,7 +348,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "17b33b52c66f",
-      "spec_id": "README.md::Zunftlink > Built with Zunft",
+      "spec_id": "README.md::Zhiyilink > Built with Zhiyi",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -358,7 +358,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
       "spec_hash": "51ac46d1810e",
-      "spec_id": "README.md::Zunftlink > License",
+      "spec_id": "README.md::Zhiyilink > License",
       "spec_uri": "README.md",
       "status": "non_binding",
       "targets": [],
@@ -368,7 +368,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
       "spec_hash": "6ad6fecba8a6",
-      "spec_id": "README.zh-TW.md::Zunftlink",
+      "spec_id": "README.zh-TW.md::Zhiyilink",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
@@ -385,7 +385,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "bc3058556679",
-      "spec_id": "README.zh-TW.md::Zunftlink > 安裝",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 安裝",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -395,7 +395,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "fe9748952bc3",
-      "spec_id": "README.zh-TW.md::Zunftlink > 快速開始",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 快速開始",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -405,7 +405,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
       "spec_hash": "1ea43d7bd02b",
-      "spec_id": "README.zh-TW.md::Zunftlink > GitHub Actions",
+      "spec_id": "README.zh-TW.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
@@ -422,7 +422,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.unique",
       "spec_hash": "80a255ec7afb",
-      "spec_id": "README.zh-TW.md::Zunftlink > 5 種判定結果（Verdicts）",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 5 種判定結果（Verdicts）",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
@@ -439,7 +439,7 @@
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
       "spec_hash": "1d3b9b05495d",
-      "spec_id": "README.zh-TW.md::Zunftlink > 設定檔與 Markdown 指令",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 設定檔與 Markdown 指令",
       "spec_uri": "README.zh-TW.md",
       "status": "non_binding",
       "targets": [],
@@ -456,7 +456,7 @@
       ],
       "rule_id": null,
       "spec_hash": "9abb05a5c34b",
-      "spec_id": "README.zh-TW.md::Zunftlink > 真實專案實測（v0.2 Release 執行檔）",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 真實專案實測（v0.2 Release 執行檔）",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -466,7 +466,7 @@
       "missing_refs": [],
       "rule_id": null,
       "spec_hash": "4d7d6990471a",
-      "spec_id": "README.zh-TW.md::Zunftlink > 架構與授權",
+      "spec_id": "README.zh-TW.md::Zhiyilink > 架構與授權",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -474,7 +474,7 @@
     }
   ],
   "placeholder_refs": [
-    ".zunftlink.json"
+    ".zhiyilink.json"
   ],
   "present_targets": [
     ".github/scripts/check_md_links.py",

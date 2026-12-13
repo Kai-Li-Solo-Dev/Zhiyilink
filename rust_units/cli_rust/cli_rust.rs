@@ -282,7 +282,7 @@ pub fn require_strings(v: &serde_json::Value, key: &str) -> Result<Vec<String>, 
 }
 
 pub fn parse_cli_args(args: &[String]) -> Result<CliArgs, String> {
-    const USAGE: &str = "usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]";
+    const USAGE: &str = "usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]";
     let Some(cmd) = args.first().filter(|c| ["scan", "check", "guide", "clear"].contains(&c.as_str())) else { return Err(USAGE.into()); };
     let (mut out, mut seen, mut it) = (CliArgs { command: cmd.clone(), repo: ".".into(), as_json: false, include_all: false, top_k: 5, max_items: 20 }, false, args[1..].iter());
     let num = |it: &mut std::slice::Iter<String>, e: &str| it.next().and_then(|s| s.parse().ok()).ok_or_else(|| e.to_string());
@@ -343,13 +343,13 @@ pub fn snapshot_from_json(raw: &str) -> Result<Snapshot, String> {
 }
 
 pub fn save_snapshot(repo: &str, json_text: &str) -> Result<String, String> {
-    let path = std::path::Path::new(repo).join(".zunftlink.json");
+    let path = std::path::Path::new(repo).join(".zhiyilink.json");
     std::fs::write(&path, json_text.as_bytes()).map_err(|e| format!("io_error: {}", e))?;
     Ok(path.to_string_lossy().to_string())
 }
 
 pub fn load_snapshot(repo: &str) -> Result<Snapshot, String> {
-    let path = std::path::Path::new(repo).join(".zunftlink.json");
+    let path = std::path::Path::new(repo).join(".zhiyilink.json");
     if !path.exists() {
         return Err("no_baseline".to_string());
     }
@@ -454,7 +454,7 @@ pub fn cmd_guide(repo: &str, include_all: bool, top_k: usize, max_items: usize) 
 }
 
 pub fn cmd_clear(repo: &str) -> CliResult {
-    let p = Path::new(repo).join(".zunftlink.json");
+    let p = Path::new(repo).join(".zhiyilink.json");
     if !p.exists() {
         return CliResult { exit_code: 0, output: "no baseline to clear".to_string() };
     }
@@ -474,7 +474,7 @@ pub fn run_cli(args: &[String]) -> CliResult {
         "check" => cmd_check(&parsed.repo, parsed.as_json),
         "guide" => cmd_guide(&parsed.repo, parsed.include_all, parsed.top_k, parsed.max_items),
         "clear" => cmd_clear(&parsed.repo),
-        _ => CliResult { exit_code: 2, output: "usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]".to_string() },
+        _ => CliResult { exit_code: 2, output: "usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]".to_string() },
     }
 }
 

@@ -21,9 +21,9 @@
    ],
    "參數": [
     "&Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 0, scanned_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }",
-    "&Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 3, scanned_files: vec![\".zunftlink.json\".to_string(), \"sub/.zunftlink.json\".to_string(), \".zunftlink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
+    "&Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 3, scanned_files: vec![\".zhiyilink.json\".to_string(), \"sub/.zhiyilink.json\".to_string(), \".zhiyilink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
    ],
-   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zunftlink.json\".to_string(), \"sub/.zunftlink.json\".to_string()]))"
+   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zhiyilink.json\".to_string(), \"sub/.zhiyilink.json\".to_string()]))"
   },
   {
    "名字": "rule_provenance_mismatch",
@@ -55,9 +55,9 @@
    ],
    "參數": [
     "&Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 0, scanned_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }",
-    "&Snapshot { rule_provenance: \"v2\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 1, scanned_files: vec![\".zunftlink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
+    "&Snapshot { rule_provenance: \"v2\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 1, scanned_files: vec![\".zhiyilink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
    ],
-   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zunftlink.json\".to_string()]))"
+   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zhiyilink.json\".to_string()]))"
   },
   {
    "名字": "coverage_all_categories_sum_ok",

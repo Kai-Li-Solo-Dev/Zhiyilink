@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "description": "Language-neutral Golden Conformance Suite for Zunftlink Core v1.2 (must pass 100% in Rust, Python, or Go).",
+  "description": "Language-neutral Golden Conformance Suite for Zhiyilink Core v1.2 (must pass 100% in Rust, Python, or Go).",
   "decide_link_cases": [
     {
       "id": "S01_proven_clean",
@@ -2053,7 +2053,7 @@
           "total_walked_files": 2,
           "scanned_files": [
             "README.md",
-            ".zunftlink.json"
+            ".zhiyilink.json"
           ],
           "ignored_other_files": [],
           "excluded_files": [],

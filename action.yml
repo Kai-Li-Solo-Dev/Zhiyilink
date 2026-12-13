@@ -1,4 +1,4 @@
-name: 'Zunftlink Spec Drift Check'
+name: 'Zhiyilink Spec Drift Check'
 description: 'Fast, deterministic, zero-LLM Spec <-> Code drift checker compiled into a single static Rust binary.'
 author: 'Kai-Li-Solo-Dev'
 
@@ -12,7 +12,7 @@ inputs:
     required: false
     default: '.'
   command:
-    description: 'Zunftlink subcommand to run (check or guide).'
+    description: 'Zhiyilink subcommand to run (check or guide).'
     required: false
     default: 'check'
   json:
@@ -24,14 +24,14 @@ inputs:
     required: false
     default: 'latest'
   args:
-    description: 'Additional CLI arguments passed to zunftlink.'
+    description: 'Additional CLI arguments passed to zhiyilink.'
     required: false
     default: ''
 
 runs:
   using: 'composite'
   steps:
-    - name: Download and run zunftlink
+    - name: Download and run zhiyilink
       shell: bash
       env:
         INPUT_PATH: ${{ inputs.path }}
@@ -52,16 +52,16 @@ runs:
 
         case "${RUNNER_OS}-${RUNNER_ARCH}" in
           Linux-X64)
-            ASSET="zunftlink-linux-x86_64-musl.tar.gz"
-            BIN_NAME="zunftlink"
+            ASSET="zhiyilink-linux-x86_64-musl.tar.gz"
+            BIN_NAME="zhiyilink"
             ;;
           macOS-ARM64)
-            ASSET="zunftlink-macos-aarch64.tar.gz"
-            BIN_NAME="zunftlink"
+            ASSET="zhiyilink-macos-aarch64.tar.gz"
+            BIN_NAME="zhiyilink"
             ;;
           Windows-X64)
-            ASSET="zunftlink-windows-x86_64.zip"
-            BIN_NAME="zunftlink.exe"
+            ASSET="zhiyilink-windows-x86_64.zip"
+            BIN_NAME="zhiyilink.exe"
             ;;
           *)
             echo "::error::Unsupported runner platform: ${RUNNER_OS}-${RUNNER_ARCH}"
@@ -70,13 +70,13 @@ runs:
         esac
 
         if [ "${INPUT_VERSION}" = "latest" ] || [ -z "${INPUT_VERSION}" ]; then
-          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/latest/download"
+          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zhiyilink/releases/latest/download"
         else
           TAG="v${INPUT_VERSION#v}"
-          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/download/${TAG}"
+          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zhiyilink/releases/download/${TAG}"
         fi
 
-        TMPDIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/zunftlink-XXXXXX")"
+        TMPDIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/zhiyilink-XXXXXX")"
         trap 'rm -rf "${TMPDIR}"' EXIT
 
         curl -fsSL "${BASE_URL}/${ASSET}" -o "${TMPDIR}/${ASSET}"

@@ -212,7 +212,7 @@ pub fn apply_toml_config(cfg: &mut ScopeConfig, scope: &toml::Value) {
 
 pub fn load_scope_config(root_dir: &str) -> Result<ScopeConfig, String> {
     let mut cfg = default_scope_config();
-    let path = std::path::Path::new(root_dir).join("zunftlink.toml");
+    let path = std::path::Path::new(root_dir).join("zhiyilink.toml");
 
     if !path.exists() {
         cfg.config_hash = "default".to_string();
@@ -225,7 +225,7 @@ pub fn load_scope_config(root_dir: &str) -> Result<ScopeConfig, String> {
     let val: toml::Value = text.parse().map_err(|_| "invalid_toml".to_string())?;
 
     let tbl = val.as_table().ok_or_else(|| "invalid_toml".to_string())?;
-    let scope = match (tbl.get("scope"), tbl.get("zunftlink"), tbl.len()) {
+    let scope = match (tbl.get("scope"), tbl.get("zhiyilink"), tbl.len()) {
         (Some(v), None, 1) | (None, Some(v), 1) => v,
         (None, None, _) => &val,
         _ => return Err("invalid_toml".into()),
@@ -293,7 +293,7 @@ pub fn match_glob(pattern: &str, path: &str) -> bool {
 
 pub fn matches_exclude_rule(rel_path: &str, config: &ScopeConfig) -> Option<String> {
     let basename = rel_path.rsplit('/').next().unwrap_or(rel_path);
-    if basename == ".zunftlink.json" {
+    if basename == ".zhiyilink.json" {
         return Some("own_output".into());
     }
     let segments: Vec<&str> = rel_path.split('/').collect();

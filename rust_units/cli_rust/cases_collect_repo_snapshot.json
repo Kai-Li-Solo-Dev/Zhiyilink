@@ -4,7 +4,7 @@
   {
    "名字": "nonexistent_repo_invalid_root",
    "reqs": [3],
-   "參數": ["\"/nonexistent_zunftlink_test_repo_12345\""],
+   "參數": ["\"/nonexistent_zhiyilink_test_repo_12345\""],
    "預期": "Err(\"invalid_root\".to_string())"
   },
   {

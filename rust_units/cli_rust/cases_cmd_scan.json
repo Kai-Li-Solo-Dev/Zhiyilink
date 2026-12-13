@@ -7,7 +7,7 @@
     5
    ],
    "參數": [
-    "\"/nonexistent/zunftlink_repo_xyz\""
+    "\"/nonexistent/zhiyilink_repo_xyz\""
    ],
    "預期": "CliResult { exit_code: 2, output: \"error: invalid_root\".to_string() }"
   },

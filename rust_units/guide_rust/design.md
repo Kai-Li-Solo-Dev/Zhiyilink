@@ -1,7 +1,7 @@
 # design.md — guide_rust
 
 Satellite Fix Guide ranker and Markdown renderer. Pure `std` only, zero I/O.
-All upstream types (`Part`, `LinkRecord`, `sorted_unique`) are already inlined by Zunft; never redeclare them and never write `use crate::...`.
+All upstream types (`Part`, `LinkRecord`, `sorted_unique`) are already inlined by Zhiyi; never redeclare them and never write `use crate::...`.
 
 ## Functions
 
