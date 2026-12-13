@@ -1,17 +1,17 @@
 # Unit: scope_rust
 
 ## Goal
-Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Adapter** (`scope_rust`) in Rust. It translates a repository directory and optional `zunftlink.toml` into a deterministic, closed-coverage `ScopeLedger` and `rule_provenance` digest for `core_verdict`, using the `ignore` crate (`.gitignore`), `toml` crate (`zunftlink.toml`), and `sha2` crate (SHA-256[:12] digests), with zero silent file drops and full resilience against broken symlinks, escaping symlinks, oversized files, and disguised binaries.
+Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Adapter** (`scope_rust`) in Rust. It translates a repository directory and optional `zhiyilink.toml` into a deterministic, closed-coverage `ScopeLedger` and `rule_provenance` digest for `core_verdict`, using the `ignore` crate (`.gitignore`), `toml` crate (`zhiyilink.toml`), and `sha2` crate (SHA-256[:12] digests), with zero silent file drops and full resilience against broken symlinks, escaping symlinks, oversized files, and disguised binaries.
 
 ## Requirements
 
-### REQ-1: Universal Defaults & `zunftlink.toml` Loader (`load_scope_config`)
-- Load optional `<root_dir>/zunftlink.toml` via `toml::Value` (if absent, return defaults with `config_hash = "default"`). If present, compute `config_hash = sha256_hex12(raw_bytes)`. If malformed TOML or schema violation, return `Err("invalid_toml")`.
+### REQ-1: Universal Defaults & `zhiyilink.toml` Loader (`load_scope_config`)
+- Load optional `<root_dir>/zhiyilink.toml` via `toml::Value` (if absent, return defaults with `config_hash = "default"`). If present, compute `config_hash = sha256_hex12(raw_bytes)`. If malformed TOML or schema violation, return `Err("invalid_toml")`.
 - Universal defaults (strictly build/VCS/meta only — NEVER hardcode repo conventions like `tests`, `experiments`, `archive`, `examples`, `benches`, `units`, or hidden `.*.md`):
   - `universal_exclude_dirs`: `[".git", "node_modules", "target", "dist", "build", "__pycache__", ".venv", ".pytest_cache"]`
   - `universal_exclude_file_prefixes` (case-insensitive basename prefix): `["license", "changelog", "contributing", "security"]`
-  - Own output file `".zunftlink.json"` is ALWAYS excluded with reason `"own_output"` and must NEVER appear in `scanned_files`.
-- Configurable `zunftlink.toml` fields (fail-closed schema: read from `[scope]` sole top-level table, `[zunftlink]` backward-compatible sole top-level table, or top-level known keys; empty file is valid; any unknown top-level table/key, both `[scope]` and `[zunftlink]` together, non-table `[scope]`/`[zunftlink]`, or any unknown key inside the table MUST fail closed with `Err("invalid_toml")`):
+  - Own output file `".zhiyilink.json"` is ALWAYS excluded with reason `"own_output"` and must NEVER appear in `scanned_files`.
+- Configurable `zhiyilink.toml` fields (fail-closed schema: read from `[scope]` sole top-level table, `[zhiyilink]` backward-compatible sole top-level table, or top-level known keys; empty file is valid; any unknown top-level table/key, both `[scope]` and `[zhiyilink]` together, non-table `[scope]`/`[zhiyilink]`, or any unknown key inside the table MUST fail closed with `Err("invalid_toml")`):
   - `spec_globs: Vec<String>` (default: `["*.md", "docs/**/*.md", "*.toml.example"]`)
   - `exclude_dirs: Vec<String>` (default: `[]`, repo-specific directory names)
   - `exclude_globs: Vec<String>` (default: `[]`, repo-specific glob patterns such as `".*.md"`, `"tests/**"`)
@@ -38,7 +38,7 @@ Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Ad
 - `match_glob(pattern: &str, path: &str) -> bool`: deterministic glob matching supporting `*` (matches within or across segments depending on pattern: if pattern contains no `/`, match against basename OR full path; if pattern contains `**/`, also match zero intermediate directories so `docs/**/*.md` matches `docs/a.md` and `docs/x/y.md`; `?` matches single non-`/` char).
 - `matches_exclude_rule(rel_path: &str, config: &ScopeConfig) -> Option<String>`:
   - Returns exact exclusion reason in priority order:
-    1. Basename == `".zunftlink.json"` → `Some("own_output")`
+    1. Basename == `".zhiyilink.json"` → `Some("own_output")`
     2. Any path segment in universal exclude dirs → `Some("universal_exclude_dir")`
     3. Any path segment in `config.exclude_dirs` → `Some("config_exclude_dir")`
     4. Lowercase basename starts with any universal meta prefix (`license`, `changelog`, `contributing`, `security`) → `Some("universal_meta_file")`
@@ -76,7 +76,7 @@ Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Ad
      - On `Err(err_code)` → `unreadable_files` with `err_code`.
      - On `Ok(())` → `scanned_files` (and also add to `spec_files` or `code_files`).
 - Sort every output list deterministically by `uri` (POSIX path).
-- **Closed Coverage Invariant**: `total_walked_files == scanned_files.len() + ignored_other_files.len() + excluded_files.len() + unreadable_files.len()`, and `.zunftlink.json` NEVER appears in `scanned_files`.
+- **Closed Coverage Invariant**: `total_walked_files == scanned_files.len() + ignored_other_files.len() + excluded_files.len() + unreadable_files.len()`, and `.zhiyilink.json` NEVER appears in `scanned_files`.
 
 ## Scope
 - Pure Rust using `std` + approved crates `ignore`, `toml`, `sha2` (from `rust_units/套件/`).

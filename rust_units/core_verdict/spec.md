@@ -1,7 +1,7 @@
 # core_verdict Specification
 
 ## Goal
-Fail-closed, deterministic Rust Core verdict engine for `zunftlink` (zero disk I/O, zero network, Rust `std` only).
+Fail-closed, deterministic Rust Core verdict engine for `zhiyilink` (zero disk I/O, zero network, Rust `std` only).
 Implements all 7 Core guarantees via `check_pre_gates` (own-output leak, rule provenance, closed coverage accounting) and 5 per-link correctness gates (`check_baseline_proof`, `check_unreadable`, `check_orphan`, `check_continuity`, `check_fingerprints`). `Clean` is emitted ONLY after passing every gate.
 
 ## Data Types (`型別.rs`, Rust `std` only, `#[derive(Debug, Clone, PartialEq, Eq)]`, and `Default` on `Summary`)
@@ -19,7 +19,7 @@ Implements all 7 Core guarantees via `check_pre_gates` (own-output leak, rule pr
 1. **Primitives (`sorted_unique`, `is_valid_fingerprint`, `is_own_output_path`)**:
    - `sorted_unique(items: &[String]) -> Vec<String>`: clone, sort ascending, deduplicate.
    - `is_valid_fingerprint(fp: Option<&str>) -> bool`: `true` iff `fp` is `Some(s)` with `s.len() == 12` and every byte `b.is_ascii_hexdigit()`.
-   - `is_own_output_path(path: &str) -> bool`: `path == ".zunftlink.json" || path.ends_with("/.zunftlink.json")`.
+   - `is_own_output_path(path: &str) -> bool`: `path == ".zhiyilink.json" || path.ends_with("/.zhiyilink.json")`.
 2. **Internal Core correctness gates (5 small pure functions + `decide_link`)**:
    - `check_baseline_proof(old: &LinkRecord) -> Option<Verdict>`:
      - If `old.status != "linked"` or `!is_valid_fingerprint(old.spec_hash.as_deref())` or `old.targets.is_empty()` or `!old.missing_refs.is_empty()` or `!old.unresolved_refs.is_empty()` → `Some(Undecided, "invalid_baseline_proof", "core.v1.proof_check", vec![])`.

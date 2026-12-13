@@ -7,7 +7,7 @@
     2
    ],
    "參數": [
-    "\"/nonexistent_zunftlink_test_repo_12345\""
+    "\"/nonexistent_zhiyilink_test_repo_12345\""
    ],
    "預期": "Err(\"no_baseline\".to_string())"
   },
@@ -17,7 +17,7 @@
     2
    ],
    "參數": [
-    "\"/tmp/nonexistent_zunftlink_test_repo_67890\""
+    "\"/tmp/nonexistent_zhiyilink_test_repo_67890\""
    ],
    "預期": "Err(\"no_baseline\".to_string())"
   }

@@ -1,12 +1,12 @@
 # spec.md — linker_rust
 
 ## Goal
-Deterministic L0 Linker for `zunftlink` v0.2 consuming `path_resolver_rust`'s `PathIndex` and `RefBuckets` seam.
+Deterministic L0 Linker for `zhiyilink` v0.2 consuming `path_resolver_rust`'s `PathIndex` and `RefBuckets` seam.
 Performs 5-tier spec-to-code matching (`explicit`, `qualified`, `colocated`, `unique`, `file_ref`) and bidirectional coverage accounting (`present_targets` and `uncovered_targets`) in ~11–13 cohesive Rust functions.
 
 ## Scope
 - Pure Rust (`std` only; zero filesystem I/O).
-- Upstream types and functions ALREADY inlined by Zunft (NEVER redeclare ANY of these in `型別.rs` and NEVER write `use crate::...` for them):
+- Upstream types and functions ALREADY inlined by Zhiyi (NEVER redeclare ANY of these in `型別.rs` and NEVER write `use crate::...` for them):
   - From `core_verdict`: `TargetRecord { target_id: String, uri: String, kind: String, fingerprint: Option<String> }`, `LinkRecord { spec_id: String, spec_uri: String, status: String, rule_id: Option<String>, spec_hash: Option<String>, targets: Vec<TargetRecord>, missing_refs: Vec<String>, unresolved_refs: Vec<String> }`, `sorted_unique(&[String]) -> Vec<String>`.
   - From `scope_rust`: `ScopeLedger { scanned_files: Vec<String>, excluded_files: Vec<FileEntry>, excluded_dirs: Vec<String>, .. }`, `FileEntry { uri: String, reason: String }`.
   - From `readers_rust`: `PartSide { Spec, Code }`, `SectionRole { Active, Reference, Snapshot, Ignored }`, `Part { id, uri, side, start_line, end_line, norm_hash, section_role, symbols, literals, paths, explicit_links }`.

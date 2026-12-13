@@ -97,7 +97,7 @@ pub fn is_valid_fingerprint(fp: Option<&str>) -> bool {
 }
 
 pub fn is_own_output_path(path: &str) -> bool {
-    path == ".zunftlink.json" || path.ends_with("/.zunftlink.json")
+    path == ".zhiyilink.json" || path.ends_with("/.zhiyilink.json")
 }
 
 pub fn check_baseline_proof(old: &LinkRecord) -> Option<Verdict> {

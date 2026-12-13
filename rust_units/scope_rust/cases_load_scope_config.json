@@ -17,7 +17,7 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_empty_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), b\"\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_empty_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), b\"\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Ok(ScopeConfig { config_hash: \"e3b0c44298fc\".into(), ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } })"
   },
@@ -27,7 +27,7 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_valid_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"spec_globs = [\\\"*.md\\\", \\\"docs/**/*.md\\\"]\\nmax_depth = 3\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_valid_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"spec_globs = [\\\"*.md\\\", \\\"docs/**/*.md\\\"]\\nmax_depth = 3\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Ok(ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into()], max_depth: 3, config_hash: \"3a23b4ed869a\".into(), ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } })"
   },
@@ -37,17 +37,17 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_scope_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"[scope]\\nmax_depth = 5\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_scope_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"[scope]\\nmax_depth = 5\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Ok(ScopeConfig { max_depth: 5, exclude_dirs: vec![\"vendor\".into()], config_hash: \"14e02521dea5\".into(), ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } })"
   },
   {
-   "名字": "valid_zunftlink_table_toml",
+   "名字": "valid_zhiyilink_table_toml",
    "reqs": [
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_zl_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"[zunftlink]\\nmax_depth = 5\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_zl_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"[zhiyilink]\\nmax_depth = 5\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Ok(ScopeConfig { max_depth: 5, exclude_dirs: vec![\"vendor\".into()], config_hash: \"2cb41393af0e\".into(), ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } })"
   },
@@ -57,7 +57,7 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_unk_tbl_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"[scop]\\nmax_depth = 5\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_unk_tbl_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"[scop]\\nmax_depth = 5\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Err(\"invalid_toml\".to_string())"
   },
@@ -67,17 +67,17 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_unk_key_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"[scope]\\nunknown_field = true\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_unk_key_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"[scope]\\nunknown_field = true\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Err(\"invalid_toml\".to_string())"
   },
   {
-   "名字": "both_scope_and_zunftlink_returns_invalid_toml",
+   "名字": "both_scope_and_zhiyilink_returns_invalid_toml",
    "reqs": [
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_both_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), \"[scope]\\nmax_depth = 3\\n[zunftlink]\\nmax_depth = 4\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_both_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), \"[scope]\\nmax_depth = 3\\n[zhiyilink]\\nmax_depth = 4\\n\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Err(\"invalid_toml\".to_string())"
   },
@@ -87,7 +87,7 @@
     1
    ],
    "參數": [
-    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_bad_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zunftlink.toml\"), b\"max_depth = [broken\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let d = std::env::temp_dir().join(format!(\"zl_lsc_bad_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap(); std::fs::write(d.join(\"zhiyilink.toml\"), b\"max_depth = [broken\").unwrap(); Box::leak(d.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
    "預期": "Err(\"invalid_toml\".to_string())"
   }

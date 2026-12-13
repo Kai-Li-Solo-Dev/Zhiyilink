@@ -62,18 +62,18 @@ jobs:
         include:
           - os: ubuntu-latest
             rust_target: x86_64-unknown-linux-musl
-            asset: zunftlink-linux-x86_64-musl.tar.gz
-            bin: target/x86_64-unknown-linux-musl/release/zunftlink
+            asset: zhiyilink-linux-x86_64-musl.tar.gz
+            bin: target/x86_64-unknown-linux-musl/release/zhiyilink
             archive: tar
           - os: macos-latest
             rust_target: aarch64-apple-darwin
-            asset: zunftlink-macos-aarch64.tar.gz
-            bin: target/aarch64-apple-darwin/release/zunftlink
+            asset: zhiyilink-macos-aarch64.tar.gz
+            bin: target/aarch64-apple-darwin/release/zhiyilink
             archive: tar
           - os: windows-latest
             rust_target: x86_64-pc-windows-msvc
-            asset: zunftlink-windows-x86_64.zip
-            bin: target/x86_64-pc-windows-msvc/release/zunftlink.exe
+            asset: zhiyilink-windows-x86_64.zip
+            bin: target/x86_64-pc-windows-msvc/release/zhiyilink.exe
             archive: zip
     steps:
       - uses: actions/checkout@v4
@@ -113,12 +113,12 @@ jobs:
           path: release-assets
 
   pypi-publish:
-    name: Publish zunftlink to PyPI
+    name: Publish zhiyilink to PyPI
     needs: [build-wheels, build-sdist]
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/zunftlink
+      url: https://pypi.org/p/zhiyilink
     permissions:
       id-token: write
     steps:

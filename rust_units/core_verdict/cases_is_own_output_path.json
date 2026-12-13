@@ -7,7 +7,7 @@
     1
    ],
    "參數": [
-    "\".zunftlink.json\""
+    "\".zhiyilink.json\""
    ],
    "預期": "true"
   },
@@ -17,7 +17,7 @@
     1
    ],
    "參數": [
-    "\"sub/.zunftlink.json\""
+    "\"sub/.zhiyilink.json\""
    ],
    "預期": "true"
   },
@@ -27,7 +27,7 @@
     1
    ],
    "參數": [
-    "\"a/b/.zunftlink.json\""
+    "\"a/b/.zhiyilink.json\""
    ],
    "預期": "true"
   },
@@ -47,7 +47,7 @@
     1
    ],
    "參數": [
-    "\"a.zunftlink.json\""
+    "\"a.zhiyilink.json\""
    ],
    "預期": "false"
   },
@@ -57,7 +57,7 @@
     1
    ],
    "參數": [
-    "\".zunftlink.json.bak\""
+    "\".zhiyilink.json.bak\""
    ],
    "預期": "false"
   },

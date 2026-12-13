@@ -1,12 +1,12 @@
 # spec.md — guide_rust
 
 ## Goal
-Satellite Fix Guide ranker and Markdown renderer for `zunftlink` v0.2.
+Satellite Fix Guide ranker and Markdown renderer for `zhiyilink` v0.2.
 Detects high-value unlinked spec rules (Chinese & English normative rules and numeric limits), ranks Top-K code candidates with context-weighted token/prefix/literal scoring, and renders a compact Markdown Fix Guide for humans or AI assistants. Never affects `check` verdicts.
 
 ## Scope
 - Pure Rust (`std` only; zero external crates, zero filesystem I/O).
-- Upstream types and functions ALREADY inlined by Zunft (NEVER redeclare ANY of these in `型別.rs` and NEVER write `use crate::...`):
+- Upstream types and functions ALREADY inlined by Zhiyi (NEVER redeclare ANY of these in `型別.rs` and NEVER write `use crate::...`):
   - From `core_verdict`: `TargetRecord`, `LinkRecord { spec_id: String, spec_uri: String, status: String, rule_id: Option<String>, spec_hash: Option<String>, targets: Vec<TargetRecord>, missing_refs: Vec<String>, unresolved_refs: Vec<String> }`, `sorted_unique(&[String]) -> Vec<String>`.
   - From `readers_rust` (via `linker_rust`): `PartSide`, `SectionRole`, `Part { id: String, uri: String, side: PartSide, start_line: usize, end_line: usize, norm_hash: String, section_role: SectionRole, symbols: Vec<String>, literals: Vec<String>, paths: Vec<String>, explicit_links: Vec<String> }`.
 - `型別.rs` MUST ONLY declare `GuideCandidate` and `GuideItem` (both `#[derive(Debug, Clone, Default, PartialEq, Eq)]` with `use std::collections::{HashMap, HashSet};`):

@@ -1,5 +1,5 @@
 {
-  "case": "zunftlink v0.2 fail-closed Rust Core (core_verdict) verification",
+  "case": "zhiyilink v0.2 fail-closed Rust Core (core_verdict) verification",
   "method": "real_run",
   "expected": {
     "core_conformance_33_of_33": true,
@@ -281,7 +281,7 @@
       "units/store/mode.txt",
       "units/store/spec.md"
     ],
-    "kai_decision": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zunft with 0 simplicity exceptions and opening PR."
+    "kai_decision": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zhiyi with 0 simplicity exceptions and opening PR."
   },
   "結構驗證": {
     "單元": "cli_rust",
@@ -498,8 +498,8 @@
       "units/store/mode.txt",
       "units/store/spec.md"
     ],
-    "kai討論決議": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zunft with 0 simplicity exceptions and opening PR."
+    "kai討論決議": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zhiyi with 0 simplicity exceptions and opening PR."
   },
   "方式": "實跑",
-  "案例": "zunftlink v0.2 fail-closed Rust Core (core_verdict) verification"
+  "案例": "zhiyilink v0.2 fail-closed Rust Core (core_verdict) verification"
 }

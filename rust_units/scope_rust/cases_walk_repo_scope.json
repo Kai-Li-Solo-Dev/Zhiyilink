@@ -23,9 +23,9 @@
     4
    ],
    "參數": [
-    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_files_{}\", std::process::id())); let _ = std::fs::create_dir_all(&dir); std::fs::write(dir.join(\"a.md\"), b\"hello\").unwrap(); std::fs::write(dir.join(\"data.csv\"), b\"a,b\").unwrap(); std::fs::write(dir.join(\".zunftlink.json\"), b\"{}\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_files_{}\", std::process::id())); let _ = std::fs::create_dir_all(&dir); std::fs::write(dir.join(\"a.md\"), b\"hello\").unwrap(); std::fs::write(dir.join(\"data.csv\"), b\"a,b\").unwrap(); std::fs::write(dir.join(\".zhiyilink.json\"), b\"{}\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
-   "預期": "Ok(ScopeLedger { scanned_files: vec![\"a.md\".into()], spec_files: vec![\"a.md\".into()], code_files: vec![], ignored_other_files: vec![\"data.csv\".into()], excluded_files: vec![FileEntry { uri: \".zunftlink.json\".into(), reason: \"own_output\".into() }], unreadable_files: vec![], excluded_dirs: vec![], total_walked_files: 3, rule_provenance: \"bca42cb8aa95\".to_string() })"
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"a.md\".into()], spec_files: vec![\"a.md\".into()], code_files: vec![], ignored_other_files: vec![\"data.csv\".into()], excluded_files: vec![FileEntry { uri: \".zhiyilink.json\".into(), reason: \"own_output\".into() }], unreadable_files: vec![], excluded_dirs: vec![], total_walked_files: 3, rule_provenance: \"bca42cb8aa95\".to_string() })"
   },
   {
    "名字": "gitignore_and_universal_dir_pruning",
@@ -61,9 +61,9 @@
     6
    ],
    "參數": [
-    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_cfg_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&dir); std::fs::create_dir_all(dir.join(\"vendor\")).unwrap(); std::fs::create_dir_all(dir.join(\"a/b\")).unwrap(); std::fs::write(dir.join(\"zunftlink.toml\"), \"max_depth = 2\\nmax_file_bytes = 10\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); std::fs::write(dir.join(\"vendor/v.rs\"), b\"fn v() {}\").unwrap(); std::fs::write(dir.join(\"a/b/deep.md\"), b\"deep\").unwrap(); std::fs::write(dir.join(\"big.md\"), b\"0123456789abcdef\").unwrap(); std::fs::write(dir.join(\"ok.md\"), b\"hi\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_cfg_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&dir); std::fs::create_dir_all(dir.join(\"vendor\")).unwrap(); std::fs::create_dir_all(dir.join(\"a/b\")).unwrap(); std::fs::write(dir.join(\"zhiyilink.toml\"), \"max_depth = 2\\nmax_file_bytes = 10\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); std::fs::write(dir.join(\"vendor/v.rs\"), b\"fn v() {}\").unwrap(); std::fs::write(dir.join(\"a/b/deep.md\"), b\"deep\").unwrap(); std::fs::write(dir.join(\"big.md\"), b\"0123456789abcdef\").unwrap(); std::fs::write(dir.join(\"ok.md\"), b\"hi\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
    ],
-   "預期": "Ok(ScopeLedger { scanned_files: vec![\"ok.md\".into()], spec_files: vec![\"ok.md\".into()], code_files: vec![], ignored_other_files: vec![\"zunftlink.toml\".into()], excluded_files: vec![FileEntry { uri: \"a/b/deep.md\".into(), reason: \"max_depth\".into() }], unreadable_files: vec![FileEntry { uri: \"big.md\".into(), reason: \"oversized\".into() }], excluded_dirs: vec![\"vendor\".into()], total_walked_files: 4, rule_provenance: \"2725c0cd9da7\".into() })"
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"ok.md\".into()], spec_files: vec![\"ok.md\".into()], code_files: vec![], ignored_other_files: vec![\"zhiyilink.toml\".into()], excluded_files: vec![FileEntry { uri: \"a/b/deep.md\".into(), reason: \"max_depth\".into() }], unreadable_files: vec![FileEntry { uri: \"big.md\".into(), reason: \"oversized\".into() }], excluded_dirs: vec![\"vendor\".into()], total_walked_files: 4, rule_provenance: \"2725c0cd9da7\".into() })"
   }
  ]
 }

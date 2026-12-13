@@ -3,7 +3,7 @@ requires = ["maturin>=1.7,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "zunftlink"
+name = "zhiyilink"
 version = "0.2.2"
 description = "Type-checker for Specs — deterministic, zero-LLM Spec <-> Code drift checker"
 readme = "README.md"
@@ -17,8 +17,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kai-Li-Solo-Dev/Zunftlink"
-Repository = "https://github.com/Kai-Li-Solo-Dev/Zunftlink"
+Homepage = "https://github.com/Kai-Li-Solo-Dev/Zhiyilink"
+Repository = "https://github.com/Kai-Li-Solo-Dev/Zhiyilink"
 
 [tool.maturin]
 bindings = "bin"

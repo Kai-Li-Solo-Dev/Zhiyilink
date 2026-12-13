@@ -10,7 +10,7 @@
    "參數": [
     "&[]"
    ],
-   "預期": "CliResult { exit_code: 2, output: \"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
+   "預期": "CliResult { exit_code: 2, output: \"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
   },
   {
    "名字": "unknown_command_returns_usage_exit_2",
@@ -21,7 +21,7 @@
    "參數": [
     "&[\"nope\".to_string()]"
    ],
-   "預期": "CliResult { exit_code: 2, output: \"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
+   "預期": "CliResult { exit_code: 2, output: \"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
   },
   {
    "名字": "unknown_flag_returns_unknown_flag_exit_2",
@@ -65,7 +65,7 @@
    "參數": [
     "&[\"scan\".to_string(), \"a\".to_string(), \"b\".to_string()]"
    ],
-   "預期": "CliResult { exit_code: 2, output: \"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
+   "預期": "CliResult { exit_code: 2, output: \"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string() }"
   },
   {
    "名字": "clear_missing_repo_dispatches_to_cmd_clear_success",
@@ -73,7 +73,7 @@
     5
    ],
    "參數": [
-    "&[\"clear\".to_string(), \"/__zunftlink_missing_repo__\".to_string()]"
+    "&[\"clear\".to_string(), \"/__zhiyilink_missing_repo__\".to_string()]"
    ],
    "預期": "CliResult { exit_code: 0, output: \"no baseline to clear\".to_string() }"
   }

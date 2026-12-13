@@ -81,9 +81,9 @@
    ],
    "參數": [
     "Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 0, scanned_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }",
-    "Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 1, scanned_files: vec![\".zunftlink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
+    "Snapshot { rule_provenance: \"v1\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 1, scanned_files: vec![\".zhiyilink.json\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } }"
    ],
-   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zunftlink.json\".to_string()]))"
+   "預期": "Err(CoreError::OwnOutputLeaked(vec![\".zhiyilink.json\".to_string()]))"
   },
   {
    "名字": "pre_gate_rule_provenance_mismatch",

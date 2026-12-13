@@ -10,7 +10,7 @@
     "\".\"",
     "\"{}\""
    ],
-   "預期": "Ok(\"./.zunftlink.json\".to_string())"
+   "預期": "Ok(\"./.zhiyilink.json\".to_string())"
   },
   {
    "名字": "writes_dot_repo_arbitrary_text",
@@ -21,7 +21,7 @@
     "\".\"",
     "\"hello\""
    ],
-   "預期": "Ok(\"./.zunftlink.json\".to_string())"
+   "預期": "Ok(\"./.zhiyilink.json\".to_string())"
   },
   {
    "名字": "returns_path_under_tmp",
@@ -32,7 +32,7 @@
     "\"/tmp\"",
     "\"x\""
    ],
-   "預期": "Ok(\"/tmp/.zunftlink.json\".to_string())"
+   "預期": "Ok(\"/tmp/.zhiyilink.json\".to_string())"
   }
  ]
 }

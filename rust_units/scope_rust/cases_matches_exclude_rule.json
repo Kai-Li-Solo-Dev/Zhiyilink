@@ -7,7 +7,7 @@
     3
    ],
    "參數": [
-    "\".zunftlink.json\"",
+    "\".zhiyilink.json\"",
     "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
    ],
    "預期": "Some(\"own_output\".to_string())"
@@ -133,7 +133,7 @@
     3
    ],
    "參數": [
-    "\"target/.zunftlink.json\"",
+    "\"target/.zhiyilink.json\"",
     "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
    ],
    "預期": "Some(\"own_output\".to_string())"

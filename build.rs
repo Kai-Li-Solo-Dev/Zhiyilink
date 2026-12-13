@@ -28,5 +28,5 @@ fn main() {
         bundle.push('\n');
     }
     let out_dir = std::env::var("OUT_DIR").expect("OUT_DIR");
-    fs::write(Path::new(&out_dir).join("zunftlink_bundle.rs"), bundle).expect("write bundle");
+    fs::write(Path::new(&out_dir).join("zhiyilink_bundle.rs"), bundle).expect("write bundle");
 }

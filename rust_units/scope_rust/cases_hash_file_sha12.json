@@ -27,7 +27,7 @@
     2
    ],
    "參數": [
-    "\"/nonexistent_zunftlink_path_xyz\""
+    "\"/nonexistent_zhiyilink_path_xyz\""
    ],
    "預期": "Err(\"io_error\".to_string())"
   }

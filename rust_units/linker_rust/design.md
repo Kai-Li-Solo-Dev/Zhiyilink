@@ -1,13 +1,13 @@
 # design.md — linker_rust
 
-Deterministic L0 Linker for `zunftlink` v0.2. Consumes `path_resolver_rust`'s `PathIndex` / `RefBuckets` seam and `core_verdict`'s `TargetRecord` / `LinkRecord` / `sorted_unique`. Pure Rust, zero filesystem I/O. 13 functions total (≤15 cap).
+Deterministic L0 Linker for `zhiyilink` v0.2. Consumes `path_resolver_rust`'s `PathIndex` / `RefBuckets` seam and `core_verdict`'s `TargetRecord` / `LinkRecord` / `sorted_unique`. Pure Rust, zero filesystem I/O. 13 functions total (≤15 cap).
 
 ## Shared types (`型別.rs`)
 
 - `LinkDiagnostics { link: LinkRecord, excluded_refs: Vec<String>, placeholder_refs: Vec<String> }` — `#[derive(Debug, Clone, PartialEq, Eq)]` (no `Default`, because `LinkRecord` has no `Default`).
 - `LinkerOutput { links: Vec<LinkRecord>, present_targets: Vec<String>, uncovered_targets: Vec<String>, excluded_refs: Vec<String>, placeholder_refs: Vec<String> }` — `#[derive(Debug, Clone, Default, PartialEq, Eq)]`.
 
-Upstream types (`TargetRecord`, `LinkRecord`, `sorted_unique`, `Part`, `SectionRole`, `ScopeLedger`, `PathIndex`, `RefBuckets`, `build_path_index`, `classify_refs`) are already inlined by Zunft — never redeclare them, never `use crate::...` for them.
+Upstream types (`TargetRecord`, `LinkRecord`, `sorted_unique`, `Part`, `SectionRole`, `ScopeLedger`, `PathIndex`, `RefBuckets`, `build_path_index`, `classify_refs`) are already inlined by Zhiyi — never redeclare them, never `use crate::...` for them.
 
 ---
 

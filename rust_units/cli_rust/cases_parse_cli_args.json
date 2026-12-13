@@ -9,7 +9,7 @@
    "參數": [
     "&Vec::<String>::new()"
    ],
-   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+   "預期": "Err(\"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
   },
   {
    "名字": "invalid command returns usage",
@@ -19,7 +19,7 @@
    "參數": [
     "&[\"nope\".to_string()]"
    ],
-   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+   "預期": "Err(\"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
   },
   {
    "名字": "check defaults",
@@ -99,7 +99,7 @@
    "參數": [
     "&[\"scan\".to_string(), \"a\".to_string(), \"b\".to_string()]"
    ],
-   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+   "預期": "Err(\"usage: zhiyilink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
   },
   {
    "名字": "missing top-k value",
