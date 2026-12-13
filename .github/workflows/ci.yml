@@ -47,10 +47,7 @@ jobs:
           "$BIN" clear "$TMP"
           rm -rf "$TMP"
       - name: Check spec / README drift with Zhiyilink
-        uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
-        with:
-          path: .
-          command: check
+        run: ./target/release/zhiyilink check .
       - name: Check env vars with Zhiyienv
         uses: Kai-Li-Solo-Dev/Zhiyienv@v0.3.1
         with:
