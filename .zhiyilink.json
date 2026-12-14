@@ -528,7 +528,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "fc5d8dbd2ebd",
+          "fingerprint": "c519f8f98a53",
           "kind": "file",
           "target_id": "README.zh-TW.md",
           "uri": "README.zh-TW.md"
@@ -569,13 +569,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "b0d60adb9db3",
+      "spec_hash": "3c3ccf84e16a",
       "spec_id": "README.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "a4419ace5caa",
+          "fingerprint": "fbdad032924d",
           "kind": "file",
           "target_id": "Cargo.toml",
           "uri": "Cargo.toml"
@@ -711,7 +711,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "c119a782d902",
+          "fingerprint": "8b57f6e5fcf0",
           "kind": "file",
           "target_id": "README.md",
           "uri": "README.md"
@@ -742,13 +742,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "b0d60adb9db3",
+      "spec_hash": "3c3ccf84e16a",
       "spec_id": "README.zh-TW.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "a4419ace5caa",
+          "fingerprint": "fbdad032924d",
           "kind": "file",
           "target_id": "Cargo.toml",
           "uri": "Cargo.toml"
