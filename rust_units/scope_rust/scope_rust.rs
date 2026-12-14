@@ -294,10 +294,8 @@ pub fn match_glob(pattern: &str, path: &str) -> bool {
 pub fn is_universal_meta_file(basename: &str) -> bool {
     let lower = basename.to_lowercase();
     let prefixes = ["changelog", "contributing", "security"];
-    if prefixes.iter().any(|p| lower.starts_with(p)) {
-        return true;
-    }
-    if !lower.contains("license") {
+    let named = prefixes.iter().any(|p| lower.starts_with(p)) || lower.contains("license");
+    if !named {
         return false;
     }
     let allowed = ["md", "txt", "rst", "adoc", "mit", "apache", "gpl", "bsd", "isc"];

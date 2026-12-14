@@ -10,8 +10,8 @@ Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Ad
 - Universal defaults (strictly build/VCS/meta only — NEVER hardcode repo conventions like `tests`, `experiments`, `archive`, `examples`, `benches`, `units`, or hidden `.*.md`):
   - `universal_exclude_dirs`: `[".git", "node_modules", "target", "dist", "build", "__pycache__", ".venv", ".pytest_cache"]`
   - `universal_meta_files` (case-insensitive basename):
-    - Prefix match: `["changelog", "contributing", "security"]`
-    - License substring match with code/config safety guard: lowercase basename contains `"license"` AND the suffix after the last `.` (`lower.rsplit_once('.').map(|(_, e)| e)`) is `None` (extensionless), in `["md", "txt", "rst", "adoc", "mit", "apache", "gpl", "bsd", "isc"]`, OR non-empty all ASCII digits (`!e.is_empty() && e.bytes().all(|b| b.is_ascii_digit())`, covering versioned license names such as `LICENSE-APACHE-2.0`, `LICENSE-GPL-3.0`, `LICENSE.MIT`). Real code/config files whose names contain `"license"` (e.g. `src/license_check.rs`, `license_validator.py`, `license.toml`, `license.toml.example`) MUST NOT be excluded by this universal meta rule.
+    - Name match: lowercase basename starts with `"changelog"`, `"contributing"`, or `"security"`, OR contains `"license"`.
+    - Code/config safety guard (applies to ALL four names, v0.2.3): a name match is excluded only if the suffix after the last `.` (`lower.rsplit_once('.').map(|(_, e)| e)`) is `None` (extensionless), in `["md", "txt", "rst", "adoc", "mit", "apache", "gpl", "bsd", "isc"]`, OR non-empty all ASCII digits (`!e.is_empty() && e.bytes().all(|b| b.is_ascii_digit())`, covering versioned license names such as `LICENSE-APACHE-2.0`, `LICENSE-GPL-3.0`, `LICENSE.MIT`). Real code/config files whose names match (e.g. `src/license_check.rs`, `license_validator.py`, `license.toml`, `license.toml.example`, `src/security.rs`, `security_policy.py`, `changelog.rs`, `contributing_guide.py`) MUST NOT be excluded by this universal meta rule.
   - Own output file `".zhiyilink.json"` is ALWAYS excluded with reason `"own_output"` and must NEVER appear in `scanned_files`.
 - Configurable `zhiyilink.toml` fields (fail-closed schema: read from `[scope]` sole top-level table, `[zhiyilink]` backward-compatible sole top-level table, or top-level known keys; empty file is valid; any unknown top-level table/key, both `[scope]` and `[zhiyilink]` together, non-table `[scope]`/`[zhiyilink]`, or any unknown key inside the table MUST fail closed with `Err("invalid_toml")`):
   - `spec_globs: Vec<String>` (default: `["*.md", "docs/**/*.md", "*.toml.example"]`)
@@ -41,11 +41,10 @@ Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Ad
 - `match_glob(pattern: &str, path: &str) -> bool`: deterministic glob matching supporting `*` (matches within or across segments depending on pattern: if pattern contains no `/`, match against basename OR full path; if pattern contains `**/`, also match zero intermediate directories so `docs/**/*.md` matches `docs/a.md` and `docs/x/y.md`; `?` matches single non-`/` char).
 - `is_universal_meta_file(basename: &str) -> bool`:
   - Lowercases `basename` to `lower`.
-  - Returns `true` if `lower` starts with `"changelog"`, `"contributing"`, or `"security"`.
-  - Otherwise, if `!lower.contains("license")`, returns `false`.
+  - Returns `false` unless `lower` starts with `"changelog"`, `"contributing"`, or `"security"`, or contains `"license"`.
   - Inspects the suffix after the last `.` via `lower.rsplit_once('.').map(|(_, e)| e)`:
     - Returns `true` if `None` (extensionless), OR if `e` is in `["md", "txt", "rst", "adoc", "mit", "apache", "gpl", "bsd", "isc"]`, OR if `!e.is_empty() && e.bytes().all(|b| b.is_ascii_digit())` (covering dotted version suffixes like `LICENSE-APACHE-2.0`, `LICENSE-GPL-3.0`, `LICENSE.MIT`).
-  - Returns `false` for all other files, including code/config files containing `"license"` (such as `license_check.rs`, `license_validator.py`, `license.toml`, `license.toml.example`).
+  - Returns `false` for all other files, including code/config files whose names match (such as `license_check.rs`, `license_validator.py`, `license.toml`, `license.toml.example`, `security.rs`, `security_policy.py`, `changelog.rs`, `contributing_guide.py`).
 - `matches_exclude_rule(rel_path: &str, config: &ScopeConfig) -> Option<String>`:
   - Returns exact exclusion reason in priority order:
     1. Basename == `".zhiyilink.json"` → `Some("own_output")`
