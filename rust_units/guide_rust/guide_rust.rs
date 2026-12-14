@@ -419,7 +419,15 @@ pub fn rank_candidates(spec_part: &Part, spec_text: &str, code_parts: &[Part], t
             });
         }
     }
+    if scored.is_empty() {
+        return scored;
+    }
     scored.sort_by(|a, b| b.score.cmp(&a.score).then(a.fqn.cmp(&b.fqn)));
+    let top_score = scored[0].score;
+    let top_tied = scored.iter().take_while(|c| c.score == top_score).count();
+    if top_tied > 3 {
+        return Vec::new();
+    }
     scored.truncate(top_k.max(1));
     scored
 }

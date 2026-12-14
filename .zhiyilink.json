@@ -473,6 +473,7 @@
       "rust_units/scope_rust/cases_hash_file_sha12.json",
       "rust_units/scope_rust/cases_inspect_file_safety.json",
       "rust_units/scope_rust/cases_is_pruned_dir.json",
+      "rust_units/scope_rust/cases_is_universal_meta_file.json",
       "rust_units/scope_rust/cases_load_scope_config.json",
       "rust_units/scope_rust/cases_match_glob.json",
       "rust_units/scope_rust/cases_matches_exclude_rule.json",
@@ -510,7 +511,7 @@
       "rust_units/scope_rust/型別.rs",
       "src/main.rs"
     ],
-    "total_walked_files": 504,
+    "total_walked_files": 505,
     "unreadable_files": []
   },
   "excluded_refs": [
@@ -548,7 +549,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "f43baadc8e3c",
+      "spec_hash": "61ebe0862372",
       "spec_id": "README.md::Zhiyilink > Installation",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -558,7 +559,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "4a21a58c6ad6",
+      "spec_hash": "85a6655b8037",
       "spec_id": "README.md::Zhiyilink > Quick Start",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -568,13 +569,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "5a2dd5eb650b",
+      "spec_hash": "b0d60adb9db3",
       "spec_id": "README.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "073cc6924287",
+          "fingerprint": "a4419ace5caa",
           "kind": "file",
           "target_id": "Cargo.toml",
           "uri": "Cargo.toml"
@@ -584,18 +585,18 @@
     },
     {
       "missing_refs": [],
-      "rule_id": "linker.v2.non_binding",
-      "spec_hash": "e62cc50a9e57",
+      "rule_id": null,
+      "spec_hash": "fbb1845a95eb",
       "spec_id": "README.md::Zhiyilink > Explicit Directives in Markdown Specs",
       "spec_uri": "README.md",
-      "status": "non_binding",
+      "status": "unlinked",
       "targets": [],
       "unresolved_refs": []
     },
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "9dd031f9b272",
+      "spec_hash": "4eca52936d61",
       "spec_id": "README.md::Zhiyilink > Optional Configuration (`zhiyilink.toml`)",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -721,7 +722,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "f132d189abba",
+      "spec_hash": "86b0294c3e3e",
       "spec_id": "README.zh-TW.md::Zhiyilink > 安裝",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -731,7 +732,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "494b13abbb29",
+      "spec_hash": "429ca04c3281",
       "spec_id": "README.zh-TW.md::Zhiyilink > 快速開始",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -741,13 +742,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "5a2dd5eb650b",
+      "spec_hash": "b0d60adb9db3",
       "spec_id": "README.zh-TW.md::Zhiyilink > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "073cc6924287",
+          "fingerprint": "a4419ace5caa",
           "kind": "file",
           "target_id": "Cargo.toml",
           "uri": "Cargo.toml"
@@ -775,7 +776,7 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
-      "spec_hash": "c3a4679f91ab",
+      "spec_hash": "045c78e98707",
       "spec_id": "README.zh-TW.md::Zhiyilink > 設定檔與 Markdown 指令",
       "spec_uri": "README.zh-TW.md",
       "status": "non_binding",
@@ -1107,6 +1108,7 @@
     "rust_units/scope_rust/scope_rust.rs::hash_file_sha12",
     "rust_units/scope_rust/scope_rust.rs::inspect_file_safety",
     "rust_units/scope_rust/scope_rust.rs::is_pruned_dir",
+    "rust_units/scope_rust/scope_rust.rs::is_universal_meta_file",
     "rust_units/scope_rust/scope_rust.rs::load_scope_config",
     "rust_units/scope_rust/scope_rust.rs::match_glob",
     "rust_units/scope_rust/scope_rust.rs::matches_exclude_rule",
@@ -1196,6 +1198,7 @@
     "rust_units/scope_rust/scope_rust.rs::hash_file_sha12",
     "rust_units/scope_rust/scope_rust.rs::inspect_file_safety",
     "rust_units/scope_rust/scope_rust.rs::is_pruned_dir",
+    "rust_units/scope_rust/scope_rust.rs::is_universal_meta_file",
     "rust_units/scope_rust/scope_rust.rs::load_scope_config",
     "rust_units/scope_rust/scope_rust.rs::match_glob",
     "rust_units/scope_rust/scope_rust.rs::matches_exclude_rule",

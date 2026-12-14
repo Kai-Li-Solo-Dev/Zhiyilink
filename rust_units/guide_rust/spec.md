@@ -2,7 +2,7 @@
 
 ## Goal
 Satellite Fix Guide ranker and Markdown renderer for `zhiyilink` v0.2.
-Detects high-value unlinked spec rules (Chinese & English normative rules and numeric limits), ranks Top-K code candidates with context-weighted token/prefix/literal scoring, and renders a compact Markdown Fix Guide for humans or AI assistants. Never affects `check` verdicts.
+Detects high-value unlinked spec rules (Chinese & English normative rules and numeric limits), ranks Top-K code candidates with context-weighted token/prefix/literal scoring while suppressing uninformative wide top-rank ties, and renders a compact Markdown Fix Guide as a clean deterministic fact feed for external AI Skills and humans (never guessing prose semantics in Rust and never affecting `check` verdicts).
 
 ## Scope
 - Pure Rust (`std` only; zero external crates, zero filesystem I/O).
@@ -30,7 +30,9 @@ Detects high-value unlinked spec rules (Chinese & English normative rules and nu
      - Computes `4 * overlap(spec_tokens, code_tokens) + 5 * overlap(ctx_tokens, code_tokens) + 3 * overlap(ctx_prefixes, code_prefixes) + 2 * overlap(spec_literals \ {"0","1","2"}, part.literals)`.
    - `rank_candidates(spec_part: &Part, spec_text: &str, code_parts: &[Part], top_k: usize) -> Vec<GuideCandidate>`:
      - Builds `spec_tokens = tokenize_text(spec_text)`, `ctx_tokens = tokenize_text(&format!("{} {}", spec_part.id, spec_part.uri))`, `ctx_prefixes = prefix_stems(&ctx_tokens)`.
-     - Scores each `part` in `code_parts`, keeps `score > 0`, sorts by `(-score, fqn)`, and returns at most `top_k.max(1)` items (`GuideCandidate { fqn: part.id, uri: part.uri, line: part.start_line, score }`).
+     - Scores each `part` in `code_parts`, keeps `score > 0` (effective minimum score `2` for a non-trivial literal match and `4` for a single token match, preserving valid small-score matches), and sorts by `(-score, fqn)`.
+     - **Wide top-rank flat-tie suppression**: if `scored` is non-empty, counts `top_tied` = number of candidates sharing `scored[0].score` (the highest score). If `top_tied > 3`, drops the uninformative flat tie and returns `Vec::new()` instead of truncating arbitrarily by alphabetical FQN. Legitimate small ties of `2` or `3` symbols (e.g., paired `encode`/`decode` or `read`/`write` symbols) and clear winners (`top_tied <= 3`) are preserved.
+     - Otherwise truncates to `top_k.max(1)` items (`GuideCandidate { fqn: part.id, uri: part.uri, line: part.start_line, score }`).
 4. **Unlinked Guide Item Construction** (`build_guide_items`):
    - `build_guide_items(spec_parts: &[Part], links: &[LinkRecord], code_parts: &[Part], spec_texts: &HashMap<String, String>, include_all: bool, top_k: usize) -> Vec<GuideItem>`:
      - Collects `unlinked_ids` from `links` where `status == "unlinked"`.

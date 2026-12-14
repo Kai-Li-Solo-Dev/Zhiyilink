@@ -7,9 +7,10 @@
     4
    ],
    "參數": [
-    "\"pub fn f() { 1 }\""
+    "\"pub fn f() { 1 }\"",
+    "(0, None, false)"
    ],
-   "預期": "(1, 1)"
+   "預期": "((1, 1), (0, None, false))"
   },
   {
    "名字": "char_literal_brace_and_line_comment",
@@ -17,9 +18,10 @@
     4
    ],
    "參數": [
-    "\"if ch == '{' { // }\""
+    "\"if ch == '{' { // }\"",
+    "(0, None, false)"
    ],
-   "預期": "(1, 0)"
+   "預期": "((1, 0), (0, None, false))"
   },
   {
    "名字": "string_literal_with_escaped_quote_and_braces",
@@ -27,9 +29,10 @@
     4
    ],
    "參數": [
-    "\"let s = \\\"{\\\\\\\"}\\\"; }\""
+    "\"let s = \\\"{\\\\\\\"}\\\"; }\"",
+    "(0, None, false)"
    ],
-   "預期": "(0, 1)"
+   "預期": "((0, 1), (0, None, false))"
   },
   {
    "名字": "lifetimes_do_not_eat_brace",
@@ -37,9 +40,10 @@
     4
    ],
    "參數": [
-    "\"pub fn f<'a>(x: &'a str, y: &'static str) {\""
+    "\"pub fn f<'a>(x: &'a str, y: &'static str) {\"",
+    "(0, None, false)"
    ],
-   "預期": "(1, 0)"
+   "預期": "((1, 0), (0, None, false))"
   },
   {
    "名字": "escaped_char_literals",
@@ -47,9 +51,142 @@
     4
    ],
    "參數": [
-    "\"let q = '\\\\''; let b = '}'; let e = '\\\\\\\\'; {\""
+    "\"let q = '\\\\''; let b = '}'; let e = '\\\\\\\\'; {\"",
+    "(0, None, false)"
    ],
-   "預期": "(1, 0)"
+   "預期": "((1, 0), (0, None, false))"
+  },
+  {
+   "名字": "single_line_raw_string_unhashed",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let s = r\\\"{\\\"; }\"",
+    "(0, None, false)"
+   ],
+   "預期": "((0, 1), (0, None, false))"
+  },
+  {
+   "名字": "single_line_raw_string_hashed",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let s = r#\\\"{\\\"}\\\"#; {\"",
+    "(0, None, false)"
+   ],
+   "預期": "((1, 0), (0, None, false))"
+  },
+  {
+   "名字": "single_line_byte_raw_string_double_hashed",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let b = br##\\\"{\\\"#}\\\"##; }\"",
+    "(0, None, false)"
+   ],
+   "預期": "((0, 1), (0, None, false))"
+  },
+  {
+   "名字": "raw_string_backslash_does_not_escape_quote",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let s = r\\\"\\\\\\\"; {\"",
+    "(0, None, false)"
+   ],
+   "預期": "((1, 0), (0, None, false))"
+  },
+  {
+   "名字": "multiline_raw_string_open_state",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let s = r#\\\"{\"",
+    "(0, None, false)"
+   ],
+   "預期": "((0, 0), (0, Some(1), false))"
+  },
+  {
+   "名字": "multiline_raw_string_close_state",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"\\\"#; }\"",
+    "(0, Some(1), false)"
+   ],
+   "預期": "((0, 1), (0, None, false))"
+  },
+  {
+   "名字": "nested_block_comment_single_line",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"/* { /* } */ } */ {\"",
+    "(0, None, false)"
+   ],
+   "預期": "((1, 0), (0, None, false))"
+  },
+  {
+   "名字": "nested_block_comment_multiline_open",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"/* { /* }\"",
+    "(0, None, false)"
+   ],
+   "預期": "((0, 0), (2, None, false))"
+  },
+  {
+   "名字": "nested_block_comment_multiline_partial_close",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"*/ {\"",
+    "(2, None, false)"
+   ],
+   "預期": "((0, 0), (1, None, false))"
+  },
+  {
+   "名字": "nested_block_comment_multiline_final_close",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"*/ }\"",
+    "(1, None, false)"
+   ],
+   "預期": "((0, 1), (0, None, false))"
+  },
+  {
+   "名字": "identifier_r_does_not_start_raw_string",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let x = bar\\\"}\\\"; {\"",
+    "(0, None, false)"
+   ],
+   "預期": "((1, 0), (0, None, false))"
+  },
+  {
+   "名字": "return_keyword_does_not_start_raw_string",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"return \\\"{\\\"; }\"",
+    "(0, None, false)"
+   ],
+   "預期": "((0, 1), (0, None, false))"
   }
  ]
 }

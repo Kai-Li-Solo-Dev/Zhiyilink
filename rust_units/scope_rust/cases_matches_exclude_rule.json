@@ -159,6 +159,210 @@
     "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![\"license.txt\".into()], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
    ],
    "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 子字串含 license 之 md 檔",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"COMMERCIAL-LICENSE.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 子目錄含 license 之 txt 檔",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"docs/APACHE-LICENSE.txt\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 無副檔名含 license",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"MY_LICENSE\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 含 license 之 rst 檔",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"docs/THIRD_PARTY_LICENSES.rst\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 含 license 之 adoc 檔",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"LEGAL-LICENSE.adoc\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 含版本點號之 LICENSE-APACHE-2.0",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"LICENSE-APACHE-2.0\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 含版本點號之 LICENSE-GPL-3.0",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"LICENSE-GPL-3.0\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 含授權名稱後綴之 LICENSE.MIT",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"LICENSE.MIT\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "安全護欄 含 license 之 Rust 程式碼不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"src/license_check.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "安全護欄 含 license 之 Python 程式碼不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"license_validator.py\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "安全護欄 含 license 之 toml 設定檔不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"license.toml\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "安全護欄 含 license 之 toml.example 不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"license.toml.example\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "universal_meta_file 保留 contributing 前綴排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"CONTRIBUTING.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 保留 security 前綴排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"SECURITY.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "安全護欄 security 前綴之 Rust 程式碼不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"src/security.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "安全護欄 changelog 前綴之 Rust 程式碼不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"tools/changelog.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "安全護欄 contributing 前綴之 Python 程式碼不排除",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "\"contributing_guide.py\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
   }
  ]
 }

@@ -42,6 +42,176 @@
    "預期": "Some(\"path\")"
   },
   {
+   "名字": "相對路徑 ./foo/bar.rs 視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"./foo/bar.rs\""
+   ],
+   "預期": "Some(\"path\")"
+  },
+  {
+   "名字": "上層相對路徑 ../a/b.py 視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"../a/b.py\""
+   ],
+   "預期": "Some(\"path\")"
+  },
+  {
+   "名字": "repo 路徑 src/main.rs 視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"src/main.rs\""
+   ],
+   "預期": "Some(\"path\")"
+  },
+  {
+   "名字": "toml 檔名 Cargo.toml 視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Cargo.toml\""
+   ],
+   "預期": "Some(\"path\")"
+  },
+  {
+   "名字": "含空白的斜線字串不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"a/b c.rs\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "含空白指令不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"run ./foo.py\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "含雙引號不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\\\"src/main.rs\\\"\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "含單引號不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"'a/b.rs'\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "含括號呼叫不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"foo(src/main.rs)\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "http URL 不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"http://example.com/a.rs\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "https URL 不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"https://example.com/docs/a.md\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "大寫 HTTPS URL 不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"HTTPS://example.com/a.rs\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "大寫 MAILTO URL 不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"MAILTO:dev@example.com/a.md\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "mailto URL 不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"mailto:dev@example.com/a.md\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "單一斜線不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "雙斜線註解記號不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"//\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "三斜線文件註解不視為 path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"///\""
+   ],
+   "預期": "None"
+  },
+  {
    "名字": "雙 dash 旗標視為 literal",
    "reqs": [
     2

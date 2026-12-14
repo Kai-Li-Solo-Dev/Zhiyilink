@@ -65,6 +65,58 @@
     "5"
    ],
    "預期": "vec![GuideCandidate { fqn: \"zzz\".to_string(), uri: \"b.rs\".to_string(), line: 1, score: 2 }]"
+  },
+  {
+   "名字": "合法雙符號同分保留",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"codec\".to_string(), uri: \"docs/codec.md\".to_string(), ..Default::default() }",
+    "\"codec must roundtrip\"",
+    "&[Part { id: \"codec_encode\".to_string(), uri: \"src/codec.rs\".to_string(), start_line: 10, ..Default::default() }, Part { id: \"codec_decode\".to_string(), uri: \"src/codec.rs\".to_string(), start_line: 20, ..Default::default() }]",
+    "5"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"codec_decode\".to_string(), uri: \"src/codec.rs\".to_string(), line: 20, score: 12 }, GuideCandidate { fqn: \"codec_encode\".to_string(), uri: \"src/codec.rs\".to_string(), line: 10, score: 12 }]"
+  },
+  {
+   "名字": "寬平手雜訊候選過濾",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"acme_terms\".to_string(), uri: \"README.md\".to_string(), ..Default::default() }",
+    "\"acme must comply\"",
+    "&[Part { id: \"acme_a\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 1, ..Default::default() }, Part { id: \"acme_b\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 2, ..Default::default() }, Part { id: \"acme_c\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 3, ..Default::default() }, Part { id: \"acme_d\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 4, ..Default::default() }, Part { id: \"acme_e\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 5, ..Default::default() }]",
+    "5"
+   ],
+   "預期": "Vec::<GuideCandidate>::new()"
+  },
+  {
+   "名字": "頂部四筆同分伴隨低分仍過濾",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"acme_terms\".to_string(), uri: \"README.md\".to_string(), ..Default::default() }",
+    "\"acme must comply\"",
+    "&[Part { id: \"acme_a\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 1, ..Default::default() }, Part { id: \"acme_b\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 2, ..Default::default() }, Part { id: \"acme_c\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 3, ..Default::default() }, Part { id: \"acme_d\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 4, ..Default::default() }, Part { id: \"comply_check\".to_string(), uri: \"src/other.rs\".to_string(), start_line: 9, ..Default::default() }]",
+    "5"
+   ],
+   "預期": "Vec::<GuideCandidate>::new()"
+  },
+  {
+   "名字": "高分勝出不被低分多筆同分干擾",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"acme_terms\".to_string(), uri: \"README.md\".to_string(), ..Default::default() }",
+    "\"acme must comply\"",
+    "&[Part { id: \"acme_comply\".to_string(), uri: \"src/policy.rs\".to_string(), start_line: 10, ..Default::default() }, Part { id: \"acme_a\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 1, ..Default::default() }, Part { id: \"acme_b\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 2, ..Default::default() }, Part { id: \"acme_c\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 3, ..Default::default() }, Part { id: \"acme_d\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 4, ..Default::default() }]",
+    "2"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"acme_comply\".to_string(), uri: \"src/policy.rs\".to_string(), line: 10, score: 16 }, GuideCandidate { fqn: \"acme_a\".to_string(), uri: \"src/lib.rs\".to_string(), line: 1, score: 12 }]"
   }
  ]
 }

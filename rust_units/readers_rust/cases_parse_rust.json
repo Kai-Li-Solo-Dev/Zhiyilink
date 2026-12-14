@@ -55,6 +55,50 @@
     "\"pub const N: usize = 1;\\npub struct Cli {}\\nimpl Cli {\\n    pub fn send(&self) {\\n    }\\n}\\n\""
    ],
    "預期": "vec![Part { id: \"lib.rs::N\".into(), uri: \"lib.rs\".into(), side: PartSide::Code, start_line: 1, end_line: 1, norm_hash: norm_hash(\"pub const N: usize = 1;\"), section_role: SectionRole::Active, symbols: vec![\"N\".into()], ..Default::default() }, Part { id: \"lib.rs::Cli\".into(), uri: \"lib.rs\".into(), side: PartSide::Code, start_line: 2, end_line: 2, norm_hash: norm_hash(\"pub struct Cli {}\"), section_role: SectionRole::Active, symbols: vec![\"Cli\".into()], ..Default::default() }, Part { id: \"lib.rs::Cli::send\".into(), uri: \"lib.rs\".into(), side: PartSide::Code, start_line: 4, end_line: 5, norm_hash: norm_hash(\"    pub fn send(&self) {\\n    }\"), section_role: SectionRole::Active, symbols: vec![\"Cli::send\".into(), \"send\".into()], ..Default::default() }]"
+  },
+  {
+   "名字": "multiline_raw_string_with_braces_and_fake_fn",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "\"pub fn raw_demo() {\\n    let s = r#\\\"\\npub fn fake() {\\n}\\n\\\"#;\\n    let y = 1;\\n}\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.rs::raw_demo\".into(), uri: \"a.rs\".into(), side: PartSide::Code, start_line: 1, end_line: 7, norm_hash: norm_hash(\"pub fn raw_demo() {\\n    let s = r#\\\"\\npub fn fake() {\\n}\\n\\\"#;\\n    let y = 1;\\n}\"), section_role: SectionRole::Active, symbols: vec![\"raw_demo\".into()], ..Default::default() }]"
+  },
+  {
+   "名字": "byte_raw_string_const_with_semicolon",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "\"pub const RAW: &[u8] = br##\\\"\\na; b; }\\n\\\"##;\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.rs::RAW\".into(), uri: \"a.rs\".into(), side: PartSide::Code, start_line: 1, end_line: 3, norm_hash: norm_hash(\"pub const RAW: &[u8] = br##\\\"\\na; b; }\\n\\\"##;\"), section_role: SectionRole::Active, symbols: vec![\"RAW\".into()], ..Default::default() }]"
+  },
+  {
+   "名字": "nested_multiline_block_comment_ignored",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "\"/* outer\\n/* inner } */\\npub fn commented_out() {}\\n*/\\npub fn real() {\\n    /* { /* } */ } */\\n    let x = 1;\\n}\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.rs::real\".into(), uri: \"a.rs\".into(), side: PartSide::Code, start_line: 5, end_line: 8, norm_hash: norm_hash(\"pub fn real() {\\n    /* { /* } */ } */\\n    let x = 1;\\n}\"), section_role: SectionRole::Active, symbols: vec![\"real\".into()], ..Default::default() }]"
+  },
+  {
+   "名字": "identifier_r_does_not_start_raw_string",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "\"pub fn check(bar: &str) -> bool {\\n    let ref_val = \\\"{\\\";\\n    return bar == ref_val;\\n}\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.rs::check\".into(), uri: \"a.rs\".into(), side: PartSide::Code, start_line: 1, end_line: 4, norm_hash: norm_hash(\"pub fn check(bar: &str) -> bool {\\n    let ref_val = \\\"{\\\";\\n    return bar == ref_val;\\n}\"), section_role: SectionRole::Active, symbols: vec![\"check\".into()], ..Default::default() }]"
   }
  ]
 }
