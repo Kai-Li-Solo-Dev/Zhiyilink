@@ -54,7 +54,7 @@ zhiyilink clear .
 <!-- @link: Cargo.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
+- uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.5
   with:
     path: .
     command: check
