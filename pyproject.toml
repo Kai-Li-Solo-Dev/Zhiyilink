@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "zhiyilink"
-version = "0.2.2"
+version = "0.2.3"
 description = "Type-checker for Specs — deterministic, zero-LLM Spec <-> Code drift checker"
 readme = "README.md"
 license = { text = "Apache-2.0" }
