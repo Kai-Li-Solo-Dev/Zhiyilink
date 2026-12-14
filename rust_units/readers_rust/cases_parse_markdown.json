@@ -40,6 +40,28 @@
     "\"# Core\\n<!-- @ignore -->\\n\""
    ],
    "預期": "vec![Part { id: \"a.md::Core\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 1, end_line: 2, norm_hash: norm_hash(\"# Core\\n<!-- @ignore -->\"), section_role: SectionRole::Ignored, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }]"
+  },
+  {
+   "名字": "section ending with fenced code block tracks closing fence end_line",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"a.md\"",
+    "\"# Demo\\n```rust\\nlet x = 1;\\n```\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.md::Demo\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 1, end_line: 4, norm_hash: norm_hash(\"# Demo\\n```rust\\nlet x = 1;\\n```\"), section_role: SectionRole::Active, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }]"
+  },
+  {
+   "名字": "nested tilde fence wrapping backtick fence preserves end_line and ignores inner heading",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"a.md\"",
+    "\"# Outer\\n~~~~md\\n```\\n# Not a heading\\n```\\n~~~~\\n# Next\\nSee `src/main.rs`.\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.md::Outer\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 1, end_line: 6, norm_hash: norm_hash(\"# Outer\\n~~~~md\\n```\\n# Not a heading\\n```\\n~~~~\"), section_role: SectionRole::Active, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }, Part { id: \"a.md::Next\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 7, end_line: 8, norm_hash: norm_hash(\"# Next\\nSee `src/main.rs`.\"), section_role: SectionRole::Active, symbols: vec![], literals: vec![], paths: vec![\"src/main.rs\".into()], explicit_links: vec![] }]"
   }
  ]
 }

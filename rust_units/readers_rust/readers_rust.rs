@@ -227,53 +227,64 @@ pub fn classify_heading_role(heading: &str) -> SectionRole {
 }
 
 pub fn classify_backtick_token(tok: &str) -> Option<&'static str> {
-    if tok.is_empty() {
-        return None;
-    }
+    let Some(first) = tok.chars().next() else { return None };
     let exts = [".py", ".rs", ".md", ".toml", ".json", ".ts", ".js", ".go"];
-    if tok.contains('/') || exts.iter().any(|e| tok.ends_with(e)) {
+    let low = tok.to_ascii_lowercase();
+    let bad_path = [
+        tok.chars().any(char::is_whitespace),
+        tok.chars().any(|c| "\"'()".contains(c)),
+        ["http://", "https://", "mailto:"].iter().any(|s| low.starts_with(s)),
+        tok.bytes().all(|b| b == b'/'),
+    ]
+    .into_iter()
+    .any(|x| x);
+    let is_path = tok.contains('/') || exts.iter().any(|e| tok.ends_with(e));
+    if !bad_path && is_path {
         return Some("path");
     }
     if tok.starts_with("--") {
         return Some("literal");
     }
-    if tok.chars().all(|c| "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_".contains(c))
-        && tok.chars().any(|c| c.is_ascii_uppercase())
-    {
+    let up = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
+    let ok_lit = [tok.chars().all(|c| up.contains(c)), tok.chars().any(|c| c.is_ascii_uppercase())];
+    if ok_lit.into_iter().all(|x| x) {
         return Some("literal");
     }
-    let Some(first) = tok.chars().next() else {
-        return None;
-    };
-    if "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_".contains(first)
-        && tok.chars().all(|c| {
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:".contains(c)
-        })
-        && tok.chars().any(|c| c.is_ascii_alphanumeric())
-    {
+    let id1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_";
+    let id2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:";
+    let ok_sym = [
+        id1.contains(first),
+        tok.chars().all(|c| id2.contains(c)),
+        tok.chars().any(|c| c.is_ascii_alphanumeric()),
+    ];
+    if ok_sym.into_iter().all(|x| x) {
         return Some("symbol");
     }
     None
 }
 
 pub fn strip_fenced_blocks(text: &str) -> Vec<String> {
-    let mut result = Vec::new();
-    let mut in_fence = false;
-
+    let (mut out, mut fence) = (Vec::new(), None::<(u8, usize)>);
     for line in text.lines() {
-        let trimmed = line.trim_start();
-
-        if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
-            in_fence = !in_fence;
+        let t = line.trim_start();
+        let ch = t.as_bytes().first().copied().unwrap_or(0);
+        let flen = if [b'`', b'~'].contains(&ch) {
+            t.bytes().take_while(|&b| b == ch).count()
+        } else {
+            0
+        };
+        if flen >= 3 {
+            let closes = fence.map_or(false, |(oc, ol)| {
+                [ch == oc, flen >= ol, t[flen..].trim().is_empty()].into_iter().all(|x| x)
+            });
+            fence = if closes { None } else { fence.or(Some((ch, flen))) };
             continue;
         }
-
-        if !in_fence {
-            result.push(line.to_string());
+        if fence.is_none() {
+            out.push(line.to_string());
         }
     }
-
-    result
+    out
 }
 
 pub fn extract_inline_links(line: &str, ref_defs: &[(String, String)]) -> Vec<String> {
@@ -405,24 +416,29 @@ pub fn collect_ref_defs(lines: &[String]) -> Vec<(String, String)> {
 
 pub fn parse_markdown(uri: &str, text: &str) -> Vec<Part> {
     let lines: Vec<String> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().map(String::from).collect();
-    let (refs, mut fence, mut stk) = (collect_ref_defs(&lines), false, Vec::<(usize, String, SectionRole)>::new());
+    let (refs, mut fence, mut stk) = (collect_ref_defs(&lines), None::<(u8, usize)>, Vec::<(usize, String, SectionRole)>::new());
     let mut raw = vec![(format!("{uri}::_root"), 1, 0, SectionRole::Active, Vec::<String>::new())];
     for (idx, line) in lines.iter().enumerate() {
         let (ln, t) = (idx + 1, line.trim_start());
-        if t.starts_with("```") || t.starts_with("~~~") {
-            fence = !fence;
-        } else if let Some((lvl, title)) = (!fence).then(|| parse_heading(line)).flatten() {
+        let ch = t.as_bytes().first().copied().unwrap_or(0);
+        let flen = if [b'`', b'~'].contains(&ch) { t.bytes().take_while(|&b| b == ch).count() } else { 0 };
+        if flen >= 3 {
+            let closes = fence.map_or(false, |(oc, ol)| [ch == oc, flen >= ol, t[flen..].trim().is_empty()].into_iter().all(|x| x));
+            fence = if closes { None } else { fence.or(Some((ch, flen))) };
+            let c = raw.last_mut().unwrap();
+            (c.2, _) = (ln, c.4.push(line.clone()));
+            continue;
+        }
+        if let Some((lvl, title)) = fence.is_none().then(|| parse_heading(line)).flatten() {
             stk.retain(|x| x.0 < lvl);
             let r = stk.last().map_or(SectionRole::Active, |x| x.2);
             let role = if r != SectionRole::Active { r } else { classify_heading_role(&title) };
             stk.push((lvl, title, role));
             let bc = stk.iter().map(|x| x.1.as_str()).collect::<Vec<_>>().join(" > ");
             raw.push((format!("{uri}::{bc}"), ln, ln, role, vec![line.clone()]));
-            continue;
         } else {
             let c = raw.last_mut().unwrap();
-            c.2 = ln;
-            c.4.push(line.clone());
+            (c.2, _) = (ln, c.4.push(line.clone()));
         }
     }
     raw.retain(|x| !x.4.is_empty());
@@ -531,65 +547,36 @@ pub fn rs_item_header(trimmed: &str) -> Option<(&'static str, String)> {
 }
 
 pub fn parse_rust(uri: &str, text: &str) -> Vec<Part> {
-    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
-    let lines: Vec<&str> = text.lines().collect();
-    let (mut depth, mut impl_ctx, mut raw) = (0usize, None::<(usize, String)>, Vec::new());
-
+    let lines: Vec<&str> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().collect();
+    let (mut depth, mut lex, mut impl_ctx, mut raw) = (0usize, (0, None, false), None::<(usize, String)>, Vec::new());
     for (i, line) in lines.iter().enumerate() {
         let t = line.trim_start();
-        let hdr = if t.starts_with("//") { None } else { rs_item_header(t) };
-
-        if let Some((kind, name)) = hdr {
-            if kind == "impl" {
-                impl_ctx = Some((depth, name.clone()));
-            } else {
-                let mut end = lines.len();
-                let mut bal: i32 = 0;
-                let mut seen_brace = false;
-                for j in i..lines.len() {
-                    let (o, c) = rust_line_braces(lines[j]);
-                    bal += o as i32 - c as i32;
-                    if o > 0 {
-                        seen_brace = true;
-                    }
-                    if seen_brace && bal <= 0 {
-                        end = j + 1;
-                        break;
-                    }
-                    if !seen_brace && lines[j].contains(';') {
-                        end = j + 1;
-                        break;
-                    }
-                }
-                let qual = if kind == "fn" {
-                    impl_ctx.as_ref().map_or(name.clone(), |(_, ty)| format!("{}::{}", ty, name))
-                } else {
-                    name.clone()
-                };
-                raw.push((format!("{}::{}", uri, qual), i + 1, end, norm_hash(&lines[i..end].join("\n")), sorted_unique(&[name, qual])));
-            }
+        let hdr = ((lex == (0, None, false)) & !t.starts_with("//")).then(|| rs_item_header(t)).flatten();
+        if let Some(("impl", name)) = hdr {
+            impl_ctx = Some((depth, name));
+        } else if let Some((kind, name)) = hdr {
+            let (mut bal, mut seen, mut jl) = (0i32, false, lex);
+            let end = lines.iter().enumerate().skip(i).find_map(|(j, ln)| {
+                let ((o, c), nl) = rust_line_braces(ln, jl);
+                (jl, bal, seen) = (nl, bal + o as i32 - c as i32, seen | (o > 0));
+                ((seen & (bal <= 0)) | (!seen & (jl == (0, None, false)) & ln.contains(';'))).then_some(j + 1)
+            }).unwrap_or(lines.len());
+            let qual = (kind == "fn")
+                .then(|| impl_ctx.as_ref().map(|(_, ty)| format!("{ty}::{name}")))
+                .flatten()
+                .unwrap_or_else(|| name.clone());
+            raw.push((format!("{uri}::{qual}"), i + 1, end, norm_hash(&lines[i..end].join("\n")), sorted_unique(&[name, qual])));
         }
-
-        let (o, c) = rust_line_braces(line);
-        depth = depth.saturating_add(o).saturating_sub(c);
+        let ((o, c), nl) = rust_line_braces(line, lex);
+        (lex, depth) = (nl, depth.saturating_add(o).saturating_sub(c));
         impl_ctx = impl_ctx.filter(|(d, _)| depth > *d);
     }
-
-    let raws: Vec<String> = raw.iter().map(|x| x.0.clone()).collect();
-    let ids = disambiguate_fqns(&raws);
-
-    raw.into_iter().enumerate().map(|(k, (full_id, s, e, nh, syms))| {
-        Part {
-            id: ids[k].clone(),
-            uri: uri.into(),
-            side: PartSide::Code,
-            start_line: s,
-            end_line: e,
-            norm_hash: nh,
-            section_role: SectionRole::Active,
-            symbols: syms,
-            ..Default::default()
-        }
+    let ids = disambiguate_fqns(&raw.iter().map(|x| x.0.clone()).collect::<Vec<_>>());
+    raw.into_iter().zip(ids).map(|((_, s, e, nh, syms), id)| {
+        let mut p = Part::default();
+        (p.id, p.uri, p.side, p.start_line, p.end_line) = (id, uri.into(), PartSide::Code, s, e);
+        (p.norm_hash, p.symbols) = (nh, syms);
+        p
     }).collect()
 }
 
@@ -664,47 +651,40 @@ pub fn record_reader_failure(
     unreadable_files.sort_by(|a, b| a.0.cmp(&b.0));
 }
 
-pub fn rust_line_braces(line: &str) -> (usize, usize) {
-    let bs = line.as_bytes();
-    let (mut i, mut open, mut close, mut in_str) = (0usize, 0usize, 0usize, false);
-
+pub fn rust_line_braces(line: &str, st: (usize, Option<usize>, bool)) -> ((usize, usize), (usize, Option<usize>, bool)) {
+    let (bs, mut i, mut o, mut c, (mut bc, mut raw, mut s)) = (line.as_bytes(), 0, 0, 0, st);
     while i < bs.len() {
-        if in_str {
-            if bs[i] == b'\\' {
-                i += 2;
-                continue;
-            } else {
-                in_str = bs[i] != b'"';
-                i += 1;
-                continue;
+        let r = &bs[i..];
+        match (bc > 0, raw, s) {
+            (true, _, _) => {
+                let d = r.starts_with(b"/*") as isize - r.starts_with(b"*/") as isize;
+                (bc, i) = ((bc as isize + d) as usize, i + 1 + usize::from(d != 0));
+            }
+            (_, Some(h), _) => {
+                let end = [r[0] == b'"', r.len() > h, r[1..].iter().take(h).all(|&b| b == b'#')].into_iter().all(|x| x);
+                (raw, i) = ((!end).then_some(h), i + 1 + usize::from(end) * h);
+            }
+            (_, _, true) => {
+                let esc = r[0] == b'\\';
+                (s, i) = ([esc, r[0] != b'"'].into_iter().any(|x| x), i + 1 + usize::from(esc));
+            }
+            _ => {
+                if r.starts_with(b"//") { break; }
+                let prev_id = i.checked_sub(1).map_or(false, |k| [bs[k].is_ascii_alphanumeric(), bs[k] == b'_'].into_iter().any(|x| x));
+                let off = [(b"br" as &[u8], 2), (b"cr", 2), (b"r", 1)].iter().find_map(|&(p, n)| r.starts_with(p).then_some(n)).unwrap_or(0);
+                let rh = (!prev_id & (off > 0)).then(|| r[off..].iter().take_while(|&&b| b == b'#').count()).filter(|&h| r.get(off + h) == Some(&b'"'));
+                if r.starts_with(b"/*") {
+                    (bc, i) = (1, i + 2);
+                } else if let Some(h) = rh {
+                    (raw, i) = (Some(h), i + off + h + 1);
+                } else {
+                    let e = [r[0] == b'\'', r.get(1) == Some(&b'\\'), r.get(3) == Some(&b'\'')].into_iter().all(|x| x);
+                    let ch = [r[0] == b'\'', r.get(1) != Some(&b'\''), r.get(2) == Some(&b'\'')].into_iter().all(|x| x);
+                    s = r[0] == b'"';
+                    (o, c, i) = (o + usize::from(r[0] == b'{'), c + usize::from(r[0] == b'}'), i + 1 + usize::from(e) * 3 + usize::from(!e & ch) * 2);
+                }
             }
         }
-
-        if bs[i] == b'/' && i + 1 < bs.len() && bs[i + 1] == b'/' {
-            break;
-        }
-
-        if bs[i] == b'"' {
-            in_str = true;
-            i += 1;
-            continue;
-        }
-
-        if bs[i] == b'\'' {
-            if i + 3 < bs.len() && bs[i + 1] == b'\\' && bs[i + 3] == b'\'' {
-                i += 4;
-                continue;
-            }
-            if i + 2 < bs.len() && bs[i + 1] != b'\'' && bs[i + 2] == b'\'' {
-                i += 3;
-                continue;
-            }
-        }
-
-        open += (bs[i] == b'{') as usize;
-        close += (bs[i] == b'}') as usize;
-        i += 1;
     }
-
-    (open, close)
+    ((o, c), (bc, raw, s))
 }

@@ -291,6 +291,25 @@ pub fn match_glob(pattern: &str, path: &str) -> bool {
     }
 }
 
+pub fn is_universal_meta_file(basename: &str) -> bool {
+    let lower = basename.to_lowercase();
+    let prefixes = ["changelog", "contributing", "security"];
+    if prefixes.iter().any(|p| lower.starts_with(p)) {
+        return true;
+    }
+    if !lower.contains("license") {
+        return false;
+    }
+    let allowed = ["md", "txt", "rst", "adoc", "mit", "apache", "gpl", "bsd", "isc"];
+    match lower.rsplit_once('.').map(|(_, e)| e) {
+        None => true,
+        Some(e) => {
+            allowed.contains(&e)
+                || (!e.is_empty() && e.bytes().all(|b| b.is_ascii_digit()))
+        }
+    }
+}
+
 pub fn matches_exclude_rule(rel_path: &str, config: &ScopeConfig) -> Option<String> {
     let basename = rel_path.rsplit('/').next().unwrap_or(rel_path);
     if basename == ".zhiyilink.json" {
@@ -298,44 +317,25 @@ pub fn matches_exclude_rule(rel_path: &str, config: &ScopeConfig) -> Option<Stri
     }
     let segments: Vec<&str> = rel_path.split('/').collect();
     let universal_dirs = [
-        ".git",
-        "node_modules",
-        "target",
-        "dist",
-        "build",
-        "__pycache__",
-        ".venv",
-        ".pytest_cache",
+        ".git", "node_modules", "target", "dist",
+        "build", "__pycache__", ".venv", ".pytest_cache",
     ];
     if segments.iter().any(|s| universal_dirs.contains(s)) {
         return Some("universal_exclude_dir".into());
     }
-    if segments
-        .iter()
-        .any(|s| config.exclude_dirs.iter().any(|d| d.as_str() == *s))
-    {
+    if segments.iter().any(|s| config.exclude_dirs.iter().any(|d| d.as_str() == *s)) {
         return Some("config_exclude_dir".into());
     }
-    let lower = basename.to_lowercase();
-    let meta_prefixes = ["license", "changelog", "contributing", "security"];
-    if meta_prefixes.iter().any(|p| lower.starts_with(p)) {
+    if is_universal_meta_file(basename) {
         return Some("universal_meta_file".into());
     }
-    if config
-        .exclude_files
-        .iter()
-        .any(|f| f.as_str() == basename)
-    {
+    if config.exclude_files.iter().any(|f| f.as_str() == basename) {
         return Some("config_exclude_file".into());
     }
     if segments.len() > config.max_depth {
         return Some("max_depth".into());
     }
-    if config
-        .exclude_globs
-        .iter()
-        .any(|g| match_glob(g, rel_path))
-    {
+    if config.exclude_globs.iter().any(|g| match_glob(g, rel_path)) {
         return Some("config_exclude_glob".into());
     }
     None

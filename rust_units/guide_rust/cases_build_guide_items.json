@@ -190,6 +190,23 @@
     "5usize"
    ],
    "預期": "vec![GuideItem { spec_id: \"s\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string()], preview: \"必須 foo\".to_string(), candidates: vec![GuideCandidate { fqn: \"FOO\".to_string(), uri: \"b.rs\".to_string(), line: 5, score: 4 }, GuideCandidate { fqn: \"foo\".to_string(), uri: \"c.rs\".to_string(), line: 9, score: 4 }] }]"
+  },
+  {
+   "名字": "wide_flat_tie_suppressed_to_empty_candidates",
+   "reqs": [
+    1,
+    3,
+    4
+   ],
+   "參數": [
+    "&[Part { id: \"acme_terms\".to_string(), uri: \"README.md\".to_string(), start_line: 20, ..Default::default() }]",
+    "&[LinkRecord { spec_id: \"acme_terms\".to_string(), status: \"unlinked\".to_string(), spec_uri: String::new(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[Part { id: \"acme_a\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 1, ..Default::default() }, Part { id: \"acme_b\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 2, ..Default::default() }, Part { id: \"acme_c\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 3, ..Default::default() }, Part { id: \"acme_d\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 4, ..Default::default() }, Part { id: \"acme_e\".to_string(), uri: \"src/lib.rs\".to_string(), start_line: 5, ..Default::default() }]",
+    "&std::collections::HashMap::from([(\"acme_terms\".to_string(), \"acme must comply\".to_string())])",
+    "false",
+    "5usize"
+   ],
+   "預期": "vec![GuideItem { spec_id: \"acme_terms\".to_string(), spec_uri: \"README.md\".to_string(), start_line: 20, signals: vec![\"normative_rule\".to_string()], preview: \"acme must comply\".to_string(), candidates: Vec::<GuideCandidate>::new() }]"
   }
  ]
 }
